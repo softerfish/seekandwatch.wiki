@@ -62,7 +62,7 @@ Made a mistake? Changed your mind? No worries. The builder tracks your last 50 c
 
 Just click the Undo or Redo buttons in the header. They'll be grayed out when there's nothing to undo/redo, which is pretty intuitive.
 
-**Pro tip:** The history saves automatically when you add/remove libraries or change variables. So feel free to experiment - you can always go back.
+**Pro tip:** The history saves automatically when you add/remove libraries or change variables. So feel free to experiment as you can always go back.
 
 #### 🔍 Comparison Mode
 
@@ -80,6 +80,36 @@ This one's pretty neat. As you select collections and overlays, a blue box appea
 The estimates aren't perfect, but they give you a good idea. If you see "Estimated Collections: 500" and you only wanted 20, you might want to dial it back a bit.
 
 You can dismiss the indicator if it's in your way - just click the ×.
+
+**How the Estimates are Calculated:**
+
+The build time estimation uses a two-step process:
+
+1. **Collection Multipliers**: Each collection type creates multiple actual collections based on your library content. The multipliers used are:
+   - Genre: 20 collections
+   - Franchise: 15 collections
+   - Universe: 10 collections
+   - Actor: 50 collections
+   - Director: 30 collections
+   - Streaming Services: 20 collections
+   - Studio: 25 collections
+   - Release Year: 30 collections
+   - Decade: 10 collections
+   - Content Rating (US): 6 collections
+   - Other types: 1 collection (default)
+
+2. **Build Time Formula**: The estimated runtime is calculated as:
+   ```
+   Estimated Seconds = (Estimated Collections × 3) + (Total Overlays × 1.5)
+   ```
+   - Each estimated collection takes approximately **3 seconds** to process
+   - Each overlay takes approximately **1.5 seconds** to process
+
+**Example:** If you select Genre (20 collections) and Actor (50 collections) with 2 overlays:
+- Estimated Collections: 20 + 50 = 70
+- Estimated Runtime: (70 × 3) + (2 × 1.5) = 213 seconds = **3m 33s**
+
+Note: These multipliers are rough estimates based on typical library sizes. Your actual results may vary depending on your specific library content.
 
 #### 📥 Import from URL
 
@@ -270,6 +300,12 @@ However you normally run Kometa. It should pick up the config automatically.
 - These are rough guesses based on typical libraries
 - Your actual library might have fewer genres/actors, so fewer collections
 - It's just an estimate - the real number depends on your library content
+
+**Understanding the Calculation:**
+- Collection multipliers are fixed values (Genre=20, Actor=50, etc.) regardless of your library size
+- Build time = (Estimated Collections × 3 seconds) + (Overlays × 1.5 seconds)
+- If your library has fewer unique items (e.g., only 5 genres instead of 20), Kometa will create fewer collections than estimated
+- The estimate is intentionally conservative to help you avoid selecting too many options at once
 
 ### Template not applying correctly
 
