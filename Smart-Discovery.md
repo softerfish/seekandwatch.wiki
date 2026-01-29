@@ -1,34 +1,34 @@
 # Smart Discovery
 
-Smart Discovery uses movies or TV shows you like as "seeds" and finds similar stuff you don't already have. You pick a few titles, set some filters, and get a shuffled list of recommendations—different each time.
+Smart Discovery uses movies or TV shows you like as "seeds" and finds similar stuff you don't already have. You pick a few titles, set some filters, and get a shuffled list of recommendations -different each time.
 
 ---
 
 ## What you get
 
-- **Personalized recommendations** — Based on TMDB's "similar" and "recommendations" data for the titles you pick.
-- **Two modes** — Standard (similar + recommendations) or **I'm Feeling Lucky** (random popular picks, no seeds needed).
-- **Filters** — Minimum year, minimum rating, genres, Certified Fresh (Rotten Tomatoes) cutoff, future releases only, international/obscure.
-- **Owned items hidden** — Things you already have in Plex, Radarr, or Sonarr are filtered out so you only see stuff you don't own.
-- **Randomized results** — Each run gives you a different order so you're not always seeing the same top 10.
-- **Load more** — Results are paged; you can load more without regenerating.
+- **Personalized recommendations**  - Based on TMDB's "similar" and "recommendations" data for the titles you pick.
+- **Two modes**  - Standard (similar + recommendations) or **I'm Feeling Lucky** (random popular picks, no seeds needed).
+- **Filters**  - Minimum year, minimum rating, genres, Certified Fresh (Rotten Tomatoes) cutoff, future releases only, international/obscure.
+- **Owned items hidden**  - Things you already have in Plex, Radarr, or Sonarr are filtered out so you only see stuff you don't own.
+- **Randomized results**  - Each run gives you a different order so you're not always seeing the same top 10.
+- **Load more**  - Results are paged; you can load more without regenerating.
 
 ---
 
 ## What you need
 
-- **TMDB API key** — Required. Get one at [themoviedb.org](https://www.themoviedb.org/settings/api) (free). Add it in **Settings**.
-- **At least one "seed"** — For standard mode, pick at least one movie or TV show on the dashboard. For I'm Feeling Lucky you don't need any.
+- **TMDB API key**  - Required. Get one at [themoviedb.org](https://www.themoviedb.org/settings/api) (free). Add it in **Settings**.
+- **At least one "seed"**  - For standard mode, pick at least one movie or TV show on the dashboard. For I'm Feeling Lucky you don't need any.
 - **Optional:** Plex, Radarr, and/or Sonarr connected (and optionally the Radarr/Sonarr scanner enabled) so "owned" items are excluded from results.
 
 ---
 
 ## How it works
 
-1. **Dashboard** — You choose Movies or TV, then pick one or more titles as seeds. You can set filters (year, rating, genres, Certified Fresh %, future releases only, international/obscure).
-2. **Review** — You see your seeds and keywords (if any). Hit **Generate Results**.
-3. **Generation** — The app asks TMDB for recommendations/similar titles for each seed, merges and deduplicates them, filters out what you already own (Plex/Radarr/Sonarr), applies your filters, shuffles the list, and shows the first batch.
-4. **Results** — You get a grid of titles. You can request more (Radarr/Sonarr/Overseerr), load more results, or go back and change seeds/filters and generate again.
+1. **Dashboard**  - You choose Movies or TV, then pick one or more titles as seeds. You can set filters (year, rating, genres, Certified Fresh %, future releases only, international/obscure).
+2. **Review**  - You see your seeds and keywords (if any). Hit **Generate Results**.
+3. **Generation**  - The app asks TMDB for recommendations/similar titles for each seed, merges and deduplicates them, filters out what you already own (Plex/Radarr/Sonarr), applies your filters, shuffles the list, and shows the first batch.
+4. **Results**  - You get a grid of titles. You can request more (Radarr/Sonarr/Overseerr), load more results, or go back and change seeds/filters and generate again.
 
 **I'm Feeling Lucky** skips seeds: it pulls random popular movies (by genre) and shows you five you don't own. Good for quick discovery.
 
@@ -56,9 +56,9 @@ Caches (e.g. TMDB recommendation cache, results cache) are used so repeat runs w
 
 ## Setup
 
-- **TMDB API key** — Settings → API Keys → TMDB. Required for Smart Discovery.
-- **Plex** (optional) — Settings → Plex. If connected, Plex library is used to mark items as owned so they don't appear in results.
-- **Radarr / Sonarr** (optional) — Settings → Radarr & Sonarr. If connected, you can request movies/shows from the results. Enabling the **Radarr & Sonarr Scanner** in settings also marks those items as owned so they’re excluded from recommendations.
+- **TMDB API key**  - Settings → API Keys → TMDB. Required for Smart Discovery.
+- **Plex** (optional)  - Settings → Plex. If connected, Plex library is used to mark items as owned so they don't appear in results.
+- **Radarr / Sonarr** (optional)  - Settings → Radarr & Sonarr. If connected, you can request movies/shows from the results. Enabling the **Radarr & Sonarr Scanner** in settings also marks those items as owned so they’re excluded from recommendations.
 
 No extra setup is needed beyond adding your TMDB key and, if you want ownership filtering, connecting Plex and/or enabling the Radarr/Sonarr scanner.
 
