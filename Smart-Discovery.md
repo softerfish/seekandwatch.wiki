@@ -17,9 +17,16 @@ Smart Discovery uses movies or TV shows you like as "seeds" and finds similar st
 
 ## What you need
 
-- **TMDB API key**  - Required. Get one at [themoviedb.org](https://www.themoviedb.org/settings/api) (free). Add it in **Settings**.
+- **TMDB API key**  - Required for Smart Discovery (posters, metadata, recommendations). Add it in **Settings**.
+- **OMDB API key** (optional)  - For Rotten Tomatoes scores and **Certified Fresh** filtering. Add it in **Settings** if you want critic ratings on results.
 - **At least one "seed"**  - For standard mode, pick at least one movie or TV show on the dashboard. For I'm Feeling Lucky you don't need any.
 - **Optional:** Plex, Radarr, and/or Sonarr connected (and optionally the Radarr/Sonarr scanner enabled) so "owned" items are excluded from results.
+
+### How to get API keys
+
+- **TMDB**  - Go to [themoviedb.org](https://www.themoviedb.org/settings/api), sign up or log in, request an API key (choose "Developer"), and copy the key. Free. Paste it in SeekAndWatch under **Settings → API Keys → TMDB**.
+- **Plex**  - In SeekAndWatch go to **Settings → Plex** and use "Sign in with Plex" (or the link there) to open Plex and get a token; the app can fill in the token for you. Alternatively, you can get a token manually from [plex.tv](https://www.plex.tv/) (account → settings or developer tools) and paste the URL and token in Settings.
+- **OMDB**  - Go to [omdbapi.com](https://www.omdbapi.com/apikey.aspx), sign up, and request an API key (free tier has a daily limit). Copy the key and paste it in SeekAndWatch under **Settings → API Keys → OMDB**. Used for Rotten Tomatoes and Certified Fresh on Smart Discovery results.
 
 ---
 
@@ -57,10 +64,11 @@ Caches (e.g. TMDB recommendation cache, results cache) are used so repeat runs w
 ## Setup
 
 - **TMDB API key**  - Settings → API Keys → TMDB. Required for Smart Discovery.
+- **OMDB API key** (optional)  - Settings → API Keys → OMDB. For Rotten Tomatoes and Certified Fresh on results.
 - **Plex** (optional)  - Settings → Plex. If connected, Plex library is used to mark items as owned so they don't appear in results.
 - **Radarr / Sonarr** (optional)  - Settings → Radarr & Sonarr. If connected, you can request movies/shows from the results. Enabling the **Radarr & Sonarr Scanner** in settings also marks those items as owned so they’re excluded from recommendations.
 
-No extra setup is needed beyond adding your TMDB key and, if you want ownership filtering, connecting Plex and/or enabling the Radarr/Sonarr scanner.
+No extra setup is needed beyond adding your TMDB key and, if you want ownership filtering, connecting Plex and/or enabling the Radarr/Sonarr scanner. Add OMDB if you want critic scores and Certified Fresh.
 
 ---
 
@@ -95,5 +103,6 @@ No extra setup is needed beyond adding your TMDB key and, if you want ownership 
 | Confirm & generate | Review page |
 | See results, request, load more | Results page |
 | TMDB key | Settings → API Keys |
+| OMDB key (optional) | Settings → API Keys |
 | Plex / Radarr / Sonarr | Settings (for ownership & requests) |
 | Radarr & Sonarr scanner | Settings → Radarr & Sonarr Scanner |
