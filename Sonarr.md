@@ -6,29 +6,29 @@ SeekAndWatch can talk to Sonarr so you can add TV shows from Smart Discovery (or
 
 ## What you get
 
-- **Add to Sonarr** — Request a show from the app; it’s added to Sonarr with your chosen root folder and quality profile, and Sonarr can search for missing episodes.
-- **Media page** — View your Sonarr series (requested, monitored, downloaded), open them in Sonarr, toggle monitored, run search/refresh.
-- **Ownership for Smart Discovery** — If you enable the **Radarr & Sonarr Scanner** in Settings, shows in Sonarr are treated as "owned" and are hidden from Smart Discovery results.
-- **Quality profiles** — The app can list your Sonarr quality profiles so you (or the app) can pick one when adding a show. If none is chosen, it uses the first available profile.
-- **Search / refresh** — From the Media page you can trigger Sonarr search and refresh for a series.
+- **Add to Sonarr**  - Request a show from the app; it’s added to Sonarr with your chosen root folder and quality profile, and Sonarr can search for missing episodes.
+- **Media page**  - View your Sonarr series (requested, monitored, downloaded), open them in Sonarr, toggle monitored, run search/refresh.
+- **Ownership for Smart Discovery**  - If you enable the **Radarr & Sonarr Scanner** in Settings, shows in Sonarr are treated as "owned" and are hidden from Smart Discovery results.
+- **Quality profiles**  - The app can list your Sonarr quality profiles so you (or the app) can pick one when adding a show. If none is chosen, it uses the first available profile.
+- **Search / refresh**  - From the Media page you can trigger Sonarr search and refresh for a series.
 
 ---
 
 ## What you need
 
 - **Sonarr** installed and reachable (same machine, Docker, or another server).
-- **Sonarr URL** — Base URL, e.g. `http://192.168.1.10:8989`. No trailing slash; don’t include `/api`.
-- **Sonarr API key** — From Sonarr: **Settings → General → Security → API Key**.
-- **TMDB API key** — Required in SeekAndWatch for adding by TMDB ID and for ownership checks. Add it under Settings in the app.
+- **Sonarr URL**  - Base URL, e.g. `http://192.168.1.10:8989`. No trailing slash; don’t include `/api`.
+- **Sonarr API key**  - From Sonarr: **Settings → General → Security → API Key**.
+- **TMDB API key**  - Required in SeekAndWatch for adding by TMDB ID and for ownership checks. Add it under Settings in the app.
 - **Sonarr** must have at least one **root folder** and one **quality profile**; the app uses the first of each if you don’t pick one.
 
 ---
 
 ## How it works
 
-- **Add show** — You pick a TV show (e.g. from Smart Discovery). The app looks up the show in Sonarr via TMDB ID (`/api/v3/series/lookup?term=tmdb:{id}`), then sends Sonarr the series payload (root folder, quality profile, monitored, search for missing episodes). Sonarr adds the show and can start searching.
-- **Media page** — The app calls Sonarr’s API (e.g. `/api/v3/series`) to list your series and shows them with links to open in Sonarr, monitored status, and actions (search, refresh, etc.).
-- **Ownership** — The **Radarr & Sonarr Scanner** (Settings) periodically fetches your Sonarr series list. For each show it gets TMDB ID (or looks it up from TVDB if needed) and stores it. When Smart Discovery builds recommendations, it skips any show that’s in that list (or in Plex/aliases).
+- **Add show**  - You pick a TV show (e.g. from Smart Discovery). The app looks up the show in Sonarr via TMDB ID (`/api/v3/series/lookup?term=tmdb:{id}`), then sends Sonarr the series payload (root folder, quality profile, monitored, search for missing episodes). Sonarr adds the show and can start searching.
+- **Media page**  - The app calls Sonarr’s API (e.g. `/api/v3/series`) to list your series and shows them with links to open in Sonarr, monitored status, and actions (search, refresh, etc.).
+- **Ownership**  - The **Radarr & Sonarr Scanner** (Settings) periodically fetches your Sonarr series list. For each show it gets TMDB ID (or looks it up from TVDB if needed) and stores it. When Smart Discovery builds recommendations, it skips any show that’s in that list (or in Plex/aliases).
 
 ---
 
@@ -45,9 +45,9 @@ SeekAndWatch can talk to Sonarr so you can add TV shows from Smart Discovery (or
 
 ## How to use it
 
-- **From Smart Discovery (or any TV card)** — Use the "Request" or "Add to Sonarr" action. The show is added to Sonarr; you can open Sonarr to see it and manage quality/search.
-- **From the Media page** — Open **Media**, switch to TV. You’ll see your Sonarr library, open-in-Sonarr links, and options to search/refresh or toggle monitored.
-- **Quality profile** — If the UI lets you pick a profile when adding a show, choose one; otherwise the app uses the first profile returned by Sonarr.
+- **From Smart Discovery (or any TV card)**  - Use the "Request" or "Add to Sonarr" action. The show is added to Sonarr; you can open Sonarr to see it and manage quality/search.
+- **From the Media page**  - Open **Media**, switch to TV. You’ll see your Sonarr library, open-in-Sonarr links, and options to search/refresh or toggle monitored.
+- **Quality profile**  - If the UI lets you pick a profile when adding a show, choose one; otherwise the app uses the first profile returned by Sonarr.
 
 ---
 
