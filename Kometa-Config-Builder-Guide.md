@@ -385,4 +385,4 @@ The builder is meant to make Kometa accessible. You don't need to be a YAML expe
 
 And remember: you can always export your config, tweak it manually, and re-import it. The builder isn't a prison - it's a starting point.
 
-Happy collecting! 🎬
+Happy collecting!
