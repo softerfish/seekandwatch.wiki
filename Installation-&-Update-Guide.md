@@ -9,9 +9,9 @@
 | **Normal Docker** (pre-built image or build from source, manual install) | ✅ Yes | Use the version badge in the app, or `docker pull` and recreate the container |
 | **Unraid App Store** (installed via Unraid Community Applications) | ❌ No | Update only through the Unraid App Store |
 
-**Normal Docker users** — No issues with auto updating. The one-click updater in the app works for manual Docker installs (including Unraid users who installed via Docker, not the App Store). Your database, backups, and cache are never modified; only app code is updated.
+**Normal Docker users**  - No issues with auto updating. The one-click updater in the app works for manual Docker installs (including Unraid users who installed via Docker, not the App Store). Your database, backups, and cache are never modified; only app code is updated.
 
-**Unraid users who installed via the App Store** — You **must** update through the Unraid App Store only. The in-app one-click updater is disabled for App Store installations so it doesn’t conflict with Unraid’s update system. If you used the Unraid Community Applications (App Store) to install, use the App Store to update; the in-app updater won't work for you.
+**Unraid users who installed via the App Store**  - You **must** update through the Unraid App Store only. The in-app one-click updater is disabled for App Store installations so it doesn’t conflict with Unraid’s update system. If you used the Unraid Community Applications (App Store) to install, use the App Store to update; the in-app updater won't work for you.
 
 ---
 
@@ -36,13 +36,13 @@ docker run -d \
 - **If you mount your project folder as `/config`** (e.g. manual build + mount): The entrypoint sees `app.py`, `api.py`, `templates/` in `/config` and runs the app from `/config` directly. No `app` subfolder is created.
 - **If you use the pre-built image with an empty `/config`**: The entrypoint copies app code from the image into `/config` and runs from there. Your data (database, backups, cache) and app code all live in `/config`.
 
-**You don't need to create an `app` folder** — the app runs from `/config` (or your project root when mounted as `/config`).
+**You don't need to create an `app` folder**  - the app runs from `/config` (or your project root when mounted as `/config`).
 
 ---
 
 ## Understanding the File Structure
 
-### No `app` subfolder — that’s correct
+### No `app` subfolder  - that’s correct
 
 The app **always** runs from a single directory. There is **no `app` subfolder** in normal installs.
 
@@ -62,7 +62,7 @@ Your host folder (e.g. `seekandwatch`) already has `app.py`, `api.py`, `template
 
 - `/config` = your project root (app.py, api.py, templates/, static/, etc.)
 - Database, backups, and cache files also live in `/config` (same folder)
-- **No `/config/app` is created** — your layout is correct.
+- **No `/config/app` is created**  - your layout is correct.
 
 **Pre-built image (e.g. `ghcr.io/softerfish/seekandwatch:latest`) with a dedicated config volume:**
 
@@ -105,7 +105,7 @@ If you installed manually (not via Unraid App Store), you can use the one-click 
 **How it works:**
 - Fetches the latest release from GitHub
 - Downloads the release archive
-- Extracts files into your app directory (the same folder as `app.py` — usually `/config` when using Docker)
+- Extracts files into your app directory (the same folder as `app.py`  - usually `/config` when using Docker)
 - Restarts the application
 
 **Restrictions:**
@@ -155,23 +155,23 @@ If you see duplicate files in your `/config` folder after an update:
 - App still runs, but you have duplicate files
 
 **What to do:**
-1. **Don't panic** — your app is still running from `/config`
+1. **Don't panic**  - your app is still running from `/config`
 2. The cleanup script runs automatically on next container restart
 3. If files persist, you can manually delete them (they're not being used)
 
-**Safe to delete from `/config` root** (only if duplicates — app runs from `/config`):
+**Safe to delete from `/config` root** (only if duplicates  - app runs from `/config`):
 - `app.py`, `api.py`, `utils.py`, `models.py`, `presets.py`
 - `templates/`, `static/`, `images/` folders
 - `requirements.txt`, `README.md`, `Dockerfile`, `docker-compose.yml`
 - `.gitignore`, `entrypoint.sh`, `icon.png`
 
 **Never delete** (your data lives here):
-- `seekandwatch.db` — your database (users, settings, aliases, Radarr/Sonarr cache, etc.)
-- `backups/` — your backups
-- `plex_cache.json` — Plex library index
-- `results_cache.json`, `history_cache.json` — caches (recreated if missing, but you lose in-memory state)
-- `scanner.log` — scanner logs
-- `secret.key` — encryption key (if present)
+- `seekandwatch.db`  - your database (users, settings, aliases, Radarr/Sonarr cache, etc.)
+- `backups/`  - your backups
+- `plex_cache.json`  - Plex library index
+- `results_cache.json`, `history_cache.json`  - caches (recreated if missing, but you lose in-memory state)
+- `scanner.log`  - scanner logs
+- `secret.key`  - encryption key (if present)
 
 ### Missing Templates Error
 
@@ -181,7 +181,7 @@ If you see `TemplateNotFound: login.html` or similar:
 
 **Fix:**
 1. Stop the container
-2. If you use a pre-built image with an empty `/config`, delete the contents of `/config` (or the folder) and restart — the entrypoint will seed app files from the image
+2. If you use a pre-built image with an empty `/config`, delete the contents of `/config` (or the folder) and restart  - the entrypoint will seed app files from the image
 3. If you mount your project as `/config`, ensure your project has `app.py`, `templates/`, etc. and restart the container
 
 ### Update Not Working
