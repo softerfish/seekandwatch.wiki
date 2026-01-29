@@ -23,7 +23,7 @@ SeekAndWatch is a powerful tool that helps you discover, organize, and manage yo
 ### New to SeekAndWatch?
 
 1. **Installation** - Get SeekAndWatch up and running on your system
-   - See: [Installation & Updates Guide](INSTALLATION_AND_UPDATES.md)
+   - See: [Installation & Updates Guide](Installation-&-Update-Guide)
 
 2. **Initial Setup** - Configure your connections and API keys
    - Plex URL and Token (optional but recommended for ownership filtering)
