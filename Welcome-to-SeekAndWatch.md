@@ -23,7 +23,7 @@ SeekAndWatch is a powerful tool that helps you discover, organize, and manage yo
 ### New to SeekAndWatch?
 
 1. **Installation** - Get SeekAndWatch up and running on your system
-   - See: [Installation & Updates Guide](Installation-&-Update-Guide)
+   - See: [Installation & Updates Guide](https://github.com/softerfish/seekandwatch/wiki/Installation-&-Update-Guide)
 
 2. **Initial Setup** - Configure your connections and API keys
    - Plex URL and Token (optional but recommended for ownership filtering)
@@ -31,38 +31,38 @@ SeekAndWatch is a powerful tool that helps you discover, organize, and manage yo
    - Optional: Radarr/Sonarr URL + API key to request content from the app
    - Optional: OMDB, Overseerr, Tautulli for extra features
 
-3. **First Discovery** - Try [Smart Discovery](SMART_DISCOVERY.md) to find something new to watch
+3. **First Discovery** - Try [Smart Discovery](https://github.com/softerfish/seekandwatch/wiki/Smart-Discovery) to find something new to watch
 
-4. **Optional** - Add [Radarr](RADARR.md) and [Sonarr](SONARR.md) in Settings to request movies/shows from the app and view your libraries on the Media page
+4. **Optional** - Add [Radarr](https://github.com/softerfish/seekandwatch/wiki/Radarr) and [Sonarr](https://github.com/softerfish/seekandwatch/wiki/Sonarr) in Settings to request movies/shows from the app and view your libraries on the Media page
 
-5. **Build Collections** - Use the [Kometa Config Builder](KOMETA_WIKI.md) to organize your library
+5. **Build Collections** - Use the [Kometa Config Builder](https://github.com/softerfish/seekandwatch/wiki/Kometa-Config-Builder-Guide) to organize your library
 
 ---
 
 ## Documentation
 
 ### 📖 Getting Started
-- **[Installation & Updates](INSTALLATION_AND_UPDATES.md)** - How to install, update, and troubleshoot SeekAndWatch
+- **[Installation & Updates](https://github.com/softerfish/seekandwatch/wiki/Installation-&-Update-Guide)** - How to install, update, and troubleshoot SeekAndWatch
   - Installation process
   - One-click updater (manual installs)
   - Unraid App Store installation
   - Troubleshooting common issues
 
 ### 🎬 Smart Discovery
-- **[Smart Discovery](SMART_DISCOVERY.md)** - Find movies and TV shows based on what you like
+- **[Smart Discovery](https://github.com/softerfish/seekandwatch/wiki/Smart-Discovery)** - Find movies and TV shows based on what you like
   - Features, how it works, setup
   - What you need (TMDB key, seeds, optional Plex/Radarr/Sonarr)
   - How to use it, troubleshooting
 
 ### 🎥 Radarr & Sonarr
-- **[Radarr](RADARR.md)** - Add movies from the app, view your Radarr library, ownership for Smart Discovery
-- **[Sonarr](SONARR.md)** - Add TV shows from the app, view your Sonarr library, ownership for Smart Discovery
+- **[Radarr](https://github.com/softerfish/seekandwatch/wiki/Radarr)** - Add movies from the app, view your Radarr library, ownership for Smart Discovery
+- **[Sonarr](https://github.com/softerfish/seekandwatch/wiki/Sonarr)** - Add TV shows from the app, view your Sonarr library, ownership for Smart Discovery
 
 ### 🎨 Kometa Config Builder
-- **[Kometa Config Builder Guide](KOMETA_WIKI.md)** - Complete guide to using the visual Kometa builder
+- **[Kometa Config Builder Guide](https://github.com/softerfish/seekandwatch/wiki/Kometa-Config-Builder-Guide)** - Complete guide to using the visual Kometa builder
   - Features overview, step-by-step usage, library templates
   - Import/export configs, performance indicators, troubleshooting
-- **[Kometa YAML Spacing Reference](KOMETA_YAML_SPACING_REFERENCE.md)** - YAML spacing and formatting reference if you edit configs by hand
+- **[Kometa YAML Spacing Reference](https://github.com/softerfish/seekandwatch/wiki/Kometa-YAML-Spacing-Reference)** - YAML spacing and formatting reference if you edit configs by hand
 
 ---
 
@@ -70,7 +70,7 @@ SeekAndWatch is a powerful tool that helps you discover, organize, and manage yo
 
 ### 🚀 Smart Discovery
 
-Find your next favorite movie or show. Pick seeds (titles you like), set filters, and get personalized recommendations—or use I'm Feeling Lucky for random picks. Things you already have (Plex, Radarr, Sonarr) are filtered out. See [Smart Discovery](SMART_DISCOVERY.md).
+Find your next favorite movie or show. Pick seeds (titles you like), set filters, and get personalized recommendations—or use I'm Feeling Lucky for random picks. Things you already have (Plex, Radarr, Sonarr) are filtered out. See [Smart Discovery](https://github.com/softerfish/seekandwatch/wiki/Smart-Discovery).
 - Genre, year, rating, Certified Fresh
 - Future releases only, international & obscure
 - Similar content and TMDB recommendations
@@ -78,7 +78,7 @@ Find your next favorite movie or show. Pick seeds (titles you like), set filters
 
 ### 🎥 Media Page & Radarr/Sonarr
 
-View and manage your requested and downloaded content. Connect Radarr and Sonarr in Settings to add movies/shows from Smart Discovery (or elsewhere), open titles in Radarr/Sonarr, toggle monitored, and run search/refresh. Enable the Radarr & Sonarr Scanner so those libraries are used for "owned" filtering in Smart Discovery. See [Radarr](RADARR.md) and [Sonarr](SONARR.md).
+View and manage your requested and downloaded content. Connect Radarr and Sonarr in Settings to add movies/shows from Smart Discovery (or elsewhere), open titles in Radarr/Sonarr, toggle monitored, and run search/refresh. Enable the Radarr & Sonarr Scanner so those libraries are used for "owned" filtering in Smart Discovery. See [Radarr](https://github.com/softerfish/seekandwatch/wiki/Radarr) and [Sonarr](https://github.com/softerfish/seekandwatch/wiki/Sonarr).
 
 ### 📚 Collections & Playlists
 
@@ -128,7 +128,7 @@ Your command center:
 → Use the **Blocklist** feature
 
 ### "I want to add movies or TV to Radarr/Sonarr from the app"
-→ Configure **Radarr** and **Sonarr** in Settings, then use Request from Smart Discovery or the Media page. See [Radarr](RADARR.md) and [Sonarr](SONARR.md).
+→ Configure **Radarr** and **Sonarr** in Settings, then use Request from Smart Discovery or the Media page. See [Radarr](https://github.com/softerfish/seekandwatch/wiki/Radarr) and [Sonarr](https://github.com/softerfish/seekandwatch/wiki/Sonarr).
 
 ---
 
@@ -137,9 +137,9 @@ Your command center:
 ### Found a Bug?
 
 If something isn't working as expected:
-1. Check the [Installation & Updates](INSTALLATION_AND_UPDATES.md) troubleshooting section
-2. Check [Smart Discovery](SMART_DISCOVERY.md), [Radarr](RADARR.md), or [Sonarr](SONARR.md) if it's about those features
-3. Check the [Kometa Builder](KOMETA_WIKI.md) troubleshooting section
+1. Check the [Installation & Updates](https://github.com/softerfish/seekandwatch/wiki/Installation-&-Update-Guide) troubleshooting section
+2. Check [Smart Discovery](https://github.com/softerfish/seekandwatch/wiki/Smart-Discovery), [Radarr](https://github.com/softerfish/seekandwatch/wiki/Radarr), or [Sonarr](https://github.com/softerfish/seekandwatch/wiki/Sonarr) if it's about those features
+3. Check the [Kometa Builder](https://github.com/softerfish/seekandwatch/wiki/Kometa-Config-Builder-Guide) troubleshooting section
 4. Review your settings and API keys
 5. Check the application logs
 
@@ -174,11 +174,11 @@ If something isn't working as expected:
 
 Ready to dive in? Here's a suggested path:
 
-1. **Install SeekAndWatch** - [Installation & Updates](INSTALLATION_AND_UPDATES.md)
+1. **Install SeekAndWatch** - [Installation & Updates](https://github.com/softerfish/seekandwatch/wiki/Installation-&-Update-Guide)
 2. **Configure Settings** - TMDB key (required), Plex/Radarr/Sonarr and other keys as needed
-3. **Try Smart Discovery** - [Smart Discovery](SMART_DISCOVERY.md)
-4. **Optional: Radarr/Sonarr** - [Radarr](RADARR.md), [Sonarr](SONARR.md) — request content and view libraries on the Media page
-5. **Build collections** - [Kometa Config Builder](KOMETA_WIKI.md); explore templates, imports, comparisons
+3. **Try Smart Discovery** - [Smart Discovery](https://github.com/softerfish/seekandwatch/wiki/Smart-Discovery)
+4. **Optional: Radarr/Sonarr** - [Radarr](https://github.com/softerfish/seekandwatch/wiki/Radarr), [Sonarr](https://github.com/softerfish/seekandwatch/wiki/Sonarr) — request content and view libraries on the Media page
+5. **Build collections** - [Kometa Config Builder](https://github.com/softerfish/seekandwatch/wiki/Kometa-Config-Builder-Guide); explore templates, imports, comparisons
 
 ---
 
@@ -186,4 +186,24 @@ Ready to dive in? Here's a suggested path:
 
 This wiki is maintained by the SeekAndWatch community. If you find something that's unclear or outdated, feel free to suggest improvements or submit a pull request.
 
-**Happy watching!
+**Happy watching!**
+
+---
+
+### Making links work on the GitHub wiki
+
+The links in this file use **full wiki URLs** (e.g. `https://github.com/softerfish/seekandwatch/wiki/Smart-Discovery`). They work when this content is on the GitHub wiki as long as the target wiki pages exist.
+
+When you create a new wiki page on GitHub, the URL slug is the page title with spaces → hyphens. So create pages with these exact titles and the links will work:
+
+| Wiki slug | Create wiki page titled |
+|-----------|-------------------------|
+| **Welcome-to-SeekAndWatch** | Home / welcome page |
+| **Installation-&-Update-Guide** | Installation & Update Guide |
+| **Kometa-Config-Builder-Guide** | Kometa Config Builder Guide |
+| Smart-Discovery | Smart Discovery |
+| Radarr | Radarr |
+| Sonarr | Sonarr |
+| Kometa-YAML-Spacing-Reference | Kometa YAML Spacing Reference |
+
+Copy the content from the matching file in the repo `documentation/` folder into the wiki page with the matching title (e.g. Installation & Update Guide, Smart Discovery, Radarr).
