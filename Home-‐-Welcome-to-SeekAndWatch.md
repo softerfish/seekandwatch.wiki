@@ -70,7 +70,7 @@ SeekAndWatch is a powerful tool that helps you discover, organize, and manage yo
 
 ### 🚀 Smart Discovery
 
-Find your next favorite movie or show. Pick seeds (titles you like), set filters, and get personalized recommendations—or use I'm Feeling Lucky for random picks. Things you already have (Plex, Radarr, Sonarr) are filtered out. See [Smart Discovery](https://github.com/softerfish/seekandwatch/wiki/Smart-Discovery).
+Find your next favorite movie or show. Pick seeds (titles you like), set filters, and get personalized recommendations -or use I'm Feeling Lucky for random picks. Things you already have (Plex, Radarr, Sonarr) are filtered out. See [Smart Discovery](https://github.com/softerfish/seekandwatch/wiki/Smart-Discovery).
 - Genre, year, rating, Certified Fresh
 - Future releases only, international & obscure
 - Similar content and TMDB recommendations
@@ -177,7 +177,7 @@ Ready to dive in? Here's a suggested path:
 1. **Install SeekAndWatch** - [Installation & Updates](https://github.com/softerfish/seekandwatch/wiki/Installation-&-Update-Guide)
 2. **Configure Settings** - TMDB key (required), Plex/Radarr/Sonarr and other keys as needed
 3. **Try Smart Discovery** - [Smart Discovery](https://github.com/softerfish/seekandwatch/wiki/Smart-Discovery)
-4. **Optional: Radarr/Sonarr** - [Radarr](https://github.com/softerfish/seekandwatch/wiki/Radarr), [Sonarr](https://github.com/softerfish/seekandwatch/wiki/Sonarr) — request content and view libraries on the Media page
+4. **Optional: Radarr/Sonarr** - [Radarr](https://github.com/softerfish/seekandwatch/wiki/Radarr), [Sonarr](https://github.com/softerfish/seekandwatch/wiki/Sonarr)  - request content and view libraries on the Media page
 5. **Build collections** - [Kometa Config Builder](https://github.com/softerfish/seekandwatch/wiki/Kometa-Config-Builder-Guide); explore templates, imports, comparisons
 
 ---
