@@ -6,7 +6,7 @@ SeekAndWatch lets you build and manage Plex collections without editing YAML. Yo
 
 ## What you get
 
-- **Preset collections** – 90+ ready-made collections: regional trending, international (K-Dramas, Bollywood, Nordic Noir, French cinema, etc.), decades (1940s through 2020s), themes (time travel, heists, sports, zombies, vampires, superhero, holiday), awards (Oscar winners, Sundance, critics’ choice), studios (A24, Pixar, Ghibli, Marvel, Disney, HBO, Netflix, BBC), genres for movies and TV, and content ratings. Pick a preset, choose auto-update (off/daily/weekly), and run it once or on a schedule.
+- **Preset collections** – 140+ ready-made collections: regional trending, international (K-Dramas, Bollywood, Nordic Noir, French cinema, etc.), decades (1940s through 2020s, plus TV decades), themes (time travel, heists, sports, zombies, vampires, superhero, holiday, noir, biopics, anthologies, and more), awards (Oscar winners, Sundance, critics’ choice), studios (A24, Pixar, Ghibli, Marvel, Disney, HBO, Netflix, BBC, DC, Universal, and more), genres for movies and TV, and content ratings. Pick a preset, choose auto-update (off/daily/weekly), and run it once or on a schedule.
 - **Custom builders** – Create collections from filters (genre, year, rating, keywords) without writing config files. Great for “my favorite decade + genre” style lists.
 - **Bulk list import** – Paste a list of titles (from IMDb, Letterboxd, Reddit, or anywhere), pick your Plex library, match titles, and create a single collection from the matches. Handy for “best of” lists or shared watchlists.
 - **Visibility controls** – Each collection has three checkboxes: **Home**, **Library recommended**, and **Friends**. They map to Plex’s “Manage Recommendations” toggles (Home, Library Recommended, Friends’ Home). Changes apply right away: you don’t have to run the collection again. Tickboxes work both on the preset cards and in the Library Browser.
@@ -42,7 +42,7 @@ SeekAndWatch lets you build and manage Plex collections without editing YAML. Yo
 
 ### Manage Recommendations in Plex
 
-In Plex go to **Settings → Manage → Libraries**, then open **Manage Recommendations** for a library (e.g. Movies). There you can reorder collections and change which ones appear on Home, Library, or Friends. SeekAndWatch’s checkboxes set the same options via the API so you can do it from the app or in Plex—whichever you prefer.
+In Plex go to **Settings → Manage → Libraries**, then open **Manage Recommendations** for a library (e.g. Movies). There you can reorder collections and change which ones appear on Home, Library, or Friends. SeekAndWatch’s checkboxes set the same options via the API so you can do it from the app or in Plex, whichever you prefer.
 
 ---
 
@@ -88,9 +88,20 @@ On the preset or custom card, click **Delete**. You can remove it from the app o
 
 ---
 
+## List-based vs discover-based collections
+
+Tools that pull from **curated public lists** (Trakt, TMDB, Letterboxd, MDBList, etc.), not from raw “discover” API filters. A list is a fixed set of titles chosen by a person or community, so quality is high. Discover (genre + keyword filters) is noisier, especially for TV where TMDB has no “Horror” genre and keyword-based results can mix in kids/family content.
+
+SeekAndWatch supports both:
+
+- **Discover-based presets** – The built-in presets (decades, genres, themes, etc.) use TMDB’s discover API with genre/keyword/date filters. Great for broad categories; for some niches (e.g. Horror TV) results can include unwanted titles. We tighten those with exclusions (e.g. no Animation/Kids/Family) and quality bars (vote count, rating).
+- **List-based presets** – You can use a **TMDB list ID** so a collection is built from a single curated list instead of discover. Same idea as “add a public list”: the list author defines the exact titles, so you get their curation. To do this you add a preset that has `tmdb_list_id` set (and no `tmdb_params`). Custom builders and the app’s preset system support this; the sync logic fetches from `https://api.themoviedb.org/3/list/{list_id}` and uses those items. If a discover preset (e.g. Horror TV) gives you too many wrong titles, find or create a good “Horror TV” list on TMDB, copy its list ID from the list URL, and use a list-based preset with that ID for better results.
+
+---
+
 ## Troubleshooting
 
-- **Collection doesn’t show in Manage Recommendations** – Make sure you have Plex Pass and a recent server (1.22.3+). In Plex go to **Settings → Manage → Libraries**, then **Manage Recommendations** for that library—you can reorder and change options there. Our checkboxes try to set the same thing via the API; if your server doesn’t accept it, use Plex’s UI once and the collection will appear.
+- **Collection doesn’t show in Manage Recommendations** – Make sure you have Plex Pass and a recent server (1.22.3+). In Plex go to **Settings → Manage → Libraries**, then **Manage Recommendations** for that library. You can reorder and change options there. Our checkboxes try to set the same thing via the API; if your server doesn’t accept it, use Plex’s UI once and the collection will appear.
 - **Visibility checkboxes don’t seem to change Plex** – Refresh the Manage Recommendations page in Plex (reopen it or reload). The app sends the update; Plex sometimes needs a refresh to show it.
 - **Duplicate or wrong collection** – If a preset has the same name as an existing Plex collection, the app updates that one. If the existing one is a “smart” (filter-based) collection, the app creates a new regular collection with “ (SeekAndWatch)” added to the name so it doesn’t overwrite the smart one.
 - **Run Now fails** – Check Settings: Plex URL and token, TMDB API key. Check the app logs (Settings → Logs) for errors. If you use a custom builder, make sure the filters return at least some titles.
