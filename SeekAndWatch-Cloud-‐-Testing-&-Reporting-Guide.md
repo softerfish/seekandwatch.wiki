@@ -1,4 +1,4 @@
-# SeekAndWatch Cloud — Testing & Reporting Guide
+# SeekAndWatch Cloud - Testing & Reporting Guide
 
 This guide is for testers helping improve SeekAndWatch Cloud. It explains **what to test**, **how to capture errors**, and **how to send feedback** (bugs, UX issues, and feature ideas) to the team.
 
