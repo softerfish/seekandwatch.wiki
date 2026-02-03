@@ -9,34 +9,34 @@ This guide is for testers helping improve SeekAndWatch Cloud. It explains **what
 ## 1. What to Test
 
 ### Sign-up & login
-- [ ] **Register** with email/password — does confirmation email arrive? Does the link work?
-- [ ] **Sign in with Plex** — PIN flow, linking, and redirect back to the app.
-- [ ] **Passkey sign-in** (if enabled) — register passkey, then sign in with it.
-- [ ] **Forgot password** — reset link email and reset flow.
-- [ ] **Logout** — session clears and you can’t access protected pages.
+- [ ] **Register** with email/password - does confirmation email arrive? Does the link work?
+- [ ] **Sign in with Plex** - PIN flow, linking, and redirect back to the app.
+- [ ] **Passkey sign-in** (if enabled) - register passkey, then sign in with it.
+- [ ] **Forgot password** - reset link email and reset flow.
+- [ ] **Logout** - session clears and you can’t access protected pages.
 
 ### Account & settings
-- [ ] **Profile** — change name, email, password; confirm emails/notifications work.
-- [ ] **Notification preferences** — turn options on/off, save, then trigger events (e.g. new request, request filled) and check you only get emails for enabled options.
-- [ ] **Plex** — link account, sync library; check “Sync from Plex” and that owned count updates; unlink and re-link.
-- [ ] **Library** — clear owned library; sync again and confirm items return.
+- [ ] **Profile** - change name, email, password; confirm emails/notifications work.
+- [ ] **Notification preferences** - turn options on/off, save, then trigger events (e.g. new request, request filled) and check you only get emails for enabled options.
+- [ ] **Plex** - link account, sync library; check “Sync from Plex” and that owned count updates; unlink and re-link.
+- [ ] **Library** - clear owned library; sync again and confirm items return.
 
 ### Dashboard & requests
-- [ ] **Search** — search for movies/shows; results load and “Request” works.
-- [ ] **Request flow** — submit a request; owner sees it; mark filled/acknowledge; requester gets “request filled” email (if enabled).
-- [ ] **Already in library** — as owner, items you own show “Already in library” (or similar) where expected.
-- [ ] **TMDB API key** — owner adds key in Settings; search and library sync work.
+- [ ] **Search** - search for movies/shows; results load and “Request” works.
+- [ ] **Request flow** - submit a request; owner sees it; mark filled/acknowledge; requester gets “request filled” email (if enabled).
+- [ ] **Already in library** - as owner, items you own show “Already in library” (or similar) where expected.
+- [ ] **TMDB API key** - owner adds key in Settings; search and library sync work.
 
 ### Friends & invites (server owner)
-- [ ] **Create invite** — generate link/code; confirm “email me a copy” only if that notification is on.
-- [ ] **Import from Plex** — invite friends from Plex; they receive invite and can join.
-- [ ] **Friends list** — see linked friends; remove if applicable.
+- [ ] **Create invite** - generate link/code; confirm “email me a copy” only if that notification is on.
+- [ ] **Import from Plex** - invite friends from Plex; they receive invite and can join.
+- [ ] **Friends list** - see linked friends; remove if applicable.
 
 ### Edge cases & errors
-- [ ] **Invalid/expired links** — confirmation, reset, invite links; expect clear messages, not raw errors.
-- [ ] **Rate limiting** — many rapid requests; expect a clear “slow down” message.
-- [ ] **Long Plex sync** — start sync, leave; check status and that it completes or shows progress.
-- [ ] **Different browsers/devices** — quick smoke test on another browser or device.
+- [ ] **Invalid/expired links** - confirmation, reset, invite links; expect clear messages, not raw errors.
+- [ ] **Rate limiting** - many rapid requests; expect a clear “slow down” message.
+- [ ] **Long Plex sync** - start sync, leave; check status and that it completes or shows progress.
+- [ ] **Different browsers/devices** - quick smoke test on another browser or device.
 
 ---
 
@@ -56,7 +56,7 @@ This guide is for testers helping improve SeekAndWatch Cloud. It explains **what
 3. **Network tab**
    - Reproduce the problem (e.g. click “Sync from Plex”, submit request).
    - Find the request that failed (red or status 4xx/5xx).
-   - Click it → **Headers** and **Response** (or **Preview**) — copy or screenshot.
+   - Click it → **Headers** and **Response** (or **Preview**) - copy or screenshot.
 
 ### What to capture
 - **Exact error text** from the console (copy/paste).
