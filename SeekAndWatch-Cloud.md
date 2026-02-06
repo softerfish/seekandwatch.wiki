@@ -15,11 +15,11 @@ SeekAndWatch Cloud is a **hosted web app** that lets your friends and family req
 │   FRIENDS           │         │   SEEKANDWATCH      │         │   YOUR HOME         │
 │   (any browser)     │         │   CLOUD             │         │   SERVER            │
 │                     │         │   (web app)         │         │                     │
-│  Browse & search    │───────▶│  Stores requests   │◀──────── │  Local SeekAndWatch │
+│  Browse & search    │ ──────> │  Stores requests    │ <────── │  Local SeekAndWatch │
 │  Click "Request"    │         │  in your account    │         │  polls for requests │
 │                     │         │                     │         │                     │
 │                     │         │                     │         │  Sends approved     │
-│                     │         │                     │───────▶ │  items to Radarr/   │
+│                     │         │                     │ ──────> │  items to Radarr/   │
 │                     │         │                     │         │  Sonarr/Overseerr   │
 └─────────────────────┘         └─────────────────────┘         └─────────────────────┘
 ```
