@@ -49,7 +49,7 @@ SeekAndWatch is a powerful tool that helps you discover, organize, and manage yo
   - Unraid App Store installation
   - Troubleshooting common issues
 
-### 🎬 Smart Discovery
+### Smart Discovery
 - **[Smart Discovery](https://github.com/softerfish/seekandwatch/wiki/Smart-Discovery)** - Find movies and TV shows based on what you like
   - Features, how it works, setup
   - What you need (TMDB key, seeds, optional Plex/Radarr/Sonarr)
