@@ -1,134 +1,110 @@
-# SeekAndWatch Cloud - Testing & Reporting Guide
+# SeekAndWatch Cloud
 
-This guide is for testers helping improve SeekAndWatch Cloud. It explains **what to test**, **how to capture errors**, and **how to send feedback** (bugs, UX issues, and feature ideas) to the team.
+[https://seekandwatch.com](https://seekandwatch.com)
 
-**Send all feedback to:** **askus@seekandwatch.com**
-
----
-
-## 1. What to Test
-
-### Sign-up & login
-- [ ] **Register** with email/password - does confirmation email arrive? Does the link work?
-- [ ] **Sign in with Plex** - PIN flow, linking, and redirect back to the app.
-- [ ] **Passkey sign-in** (if enabled) - register passkey, then sign in with it.
-- [ ] **Forgot password** - reset link email and reset flow.
-- [ ] **Logout** - session clears and you can’t access protected pages.
-
-### Account & settings
-- [ ] **Profile** - change name, email, password; confirm emails/notifications work.
-- [ ] **Notification preferences** - turn options on/off, save, then trigger events (e.g. new request, request filled) and check you only get emails for enabled options.
-- [ ] **Plex** - link account, sync library; check “Sync from Plex” and that owned count updates; unlink and re-link.
-- [ ] **Library** - clear owned library; sync again and confirm items return.
-
-### Dashboard & requests
-- [ ] **Search** - search for movies/shows; results load and “Request” works.
-- [ ] **Request flow** - submit a request; owner sees it; mark filled/acknowledge; requester gets “request filled” email (if enabled).
-- [ ] **Already in library** - as owner, items you own show “Already in library” (or similar) where expected.
-- [ ] **TMDB API key** - owner adds key in Settings; search and library sync work.
-
-### Friends & invites (server owner)
-- [ ] **Create invite** - generate link/code; confirm “email me a copy” only if that notification is on.
-- [ ] **Import from Plex** - invite friends from Plex; they receive invite and can join.
-- [ ] **Friends list** - see linked friends; remove if applicable.
-
-### Edge cases & errors
-- [ ] **Invalid/expired links** - confirmation, reset, invite links; expect clear messages, not raw errors.
-- [ ] **Rate limiting** - many rapid requests; expect a clear “slow down” message.
-- [ ] **Long Plex sync** - start sync, leave; check status and that it completes or shows progress.
-- [ ] **Different browsers/devices** - quick smoke test on another browser or device.
+SeekAndWatch Cloud is a **hosted web app** that lets your friends and family request movies and TV shows without needing access to your Plex, Radarr, or Sonarr. You run everything from home—the cloud never connects to your server.
 
 ---
 
-## 2. How to Gather Errors
+## How It Works
 
-### Browser developer tools (best for “something broke” reports)
+### The Big Picture
 
-1. **Open DevTools**
-   - **Chrome/Edge:** `F12` or `Ctrl+Shift+J` (Windows) / `Cmd+Option+J` (Mac)
-   - **Firefox:** `F12` or `Ctrl+Shift+K` / `Cmd+Option+K`
-   - **Safari:** Enable Develop menu in Preferences, then `Cmd+Option+C`
+```
+┌─────────────────────┐         ┌─────────────────────┐         ┌─────────────────────┐
+│   FRIENDS           │         │   SEEKANDWATCH      │         │   YOUR HOME         │
+│   (any browser)     │         │   CLOUD             │         │   SERVER            │
+│                     │         │   (web app)         │         │                     │
+│  Browse & search    │────────>│  Stores requests    │<────────│  Local SeekAndWatch │
+│  Click "Request"    │         │  in your account    │         │  polls for requests │
+│                     │         │                     │         │                     │
+│                     │         │                     │         │  Sends approved     │
+│                     │         │                     │────────>│  items to Radarr/   │
+│                     │         │                     │         │  Sonarr/Overseerr   │
+└─────────────────────┘         └─────────────────────┘         └─────────────────────┘
+```
 
-2. **Console tab**
-   - Look for **red** messages (errors) and **yellow** (warnings).
-   - Right‑click in the console → **Save as…** or **Copy** to capture the text.
+1. **Friends** visit the cloud site, browse or search, and click **Request** on titles they want.
+2. **Requests** are stored in the cloud under your account.
+3. **Your local SeekAndWatch app** polls the cloud (every 75–120 seconds by default) and picks up approved requests.
+4. **Approved items** are automatically sent to Radarr, Sonarr, or Overseerr on your home machine.
+5. **No open ports, VPNs, or reverse proxies** – Your server always connects *out* to the cloud. The cloud never connects *in* to you.
 
-3. **Network tab**
-   - Reproduce the problem (e.g. click “Sync from Plex”, submit request).
-   - Find the request that failed (red or status 4xx/5xx).
-   - Click it → **Headers** and **Response** (or **Preview**) - copy or screenshot.
+### What Stays Private
 
-### What to capture
-- **Exact error text** from the console (copy/paste).
-- **URL** of the page when it happened.
-- **What you did** right before (e.g. “Clicked Sync from Plex”, “Submitted request for Movie X”).
-- **Screenshot** of the error message or broken UI.
-
----
-
-## 3. How to Email Bug Reports
-
-**To:** **askus@seekandwatch.com**
-
-**Subject (example):** `[SeekAndWatch] Bug: Plex sync stops after 10 minutes`
-
-**In the body, include:**
-
-1. **What you did** (short steps, e.g. “Went to Dashboard → Sync from Plex → clicked Sync”).
-2. **What you expected** (e.g. “Library count should go up”).
-3. **What actually happened** (e.g. “Count stayed 0, no error on screen”).
-4. **Environment (if you know it):**
-   - Browser and version (e.g. Chrome 120, Firefox 121).
-5. **Errors:** Paste console errors or server log lines, or attach a screenshot.
-6. **When it happened:** Date and approximate time (and timezone if relevant).
-
-**Attachments:** Screenshots or a short screen recording are very helpful.
+- **Plex URL and tokens** – Never leave your machine.
+- **Radarr/Sonarr API keys** – Only used locally.
+- **Your media library** – The cloud only knows what you choose to sync (TMDB IDs for "already owned" filtering).
 
 ---
 
-## 4. Reporting Annoying Flows & UX Improvements
+## Quick Start
 
-If something works but feels confusing, slow, or annoying, we want to hear it.
+### 1. Create a Cloud Account
+Go to [seekandwatch.com](https://seekandwatch.com) and register as a **server owner**. (Beta: you may need an invite code from r/SeekAndWatch.)
 
-**To:** **askus@seekandwatch.com**
+### 2. Generate an API Key
+On the cloud **Dashboard**, find **Local Server Connection** and click **Generate New Key**. Copy the key (it's shown once).
 
-**Subject (example):** `[SeekAndWatch] UX: Hard to find where to sync library`
+### 3. Connect Your Local App
+In your **local SeekAndWatch app**:
+1. Go to **Sidebar → SeekAndWatch Cloud → Requests Settings**.
+2. Paste the API key.
+3. Choose handlers (Radarr/Sonarr or Overseerr).
+4. Check **Enable cloud sync**.
+5. Save.
 
-**Include:**
-
-1. **What you were trying to do** (e.g. “Sync my Plex library”).
-2. **What was annoying or confusing** (e.g. “I had to open Settings first; expected a button on the dashboard”).
-3. **Idea for a better flow** (e.g. “Put ‘Sync library’ next to the library count on the dashboard”).
-4. **Optional:** Short description of your role (e.g. “I’m the server owner and sync once a week”).
-
-No need to attach errors unless something actually broke; a clear description of the flow and your suggestion is enough.
-
----
-
-## 5. Feature Requests
-
-**To:** **askus@seekandwatch.com**
-
-**Subject (example):** `[SeekAndWatch] Feature: Export my request history as CSV`
-
-**Include:**
-
-1. **What you want** (one short sentence, e.g. “Export my request history as CSV”).
-2. **Why it would help** (e.g. “So I can share the list with friends or keep a backup”).
-3. **Optional:** How you’d expect it to work (e.g. “A button on My Requests that downloads a CSV”).
-
-We can’t promise every idea will be built, but we do read and consider them.
+### 4. Invite Friends
+On the cloud Dashboard, go to **Invite Friends** → **Create Invite Link**. Share the link; friends use it to register and start requesting.
 
 ---
 
-## 6. Quick Reference
+## Documentation
 
-| Type of feedback | Subject prefix      | Send to                |
-|------------------|---------------------|------------------------|
-| Bug / error      | `[SeekAndWatch] Bug:` | askus@seekandwatch.com |
-| Annoying flow / UX | `[SeekAndWatch] UX:` | askus@seekandwatch.com |
-| Feature idea     | `[SeekAndWatch] Feature:` | askus@seekandwatch.com |
+| Guide | Description |
+|-------|-------------|
+| [Server Owners Guide](https://github.com/softerfish/seekandwatch/wiki/SeekAndWatch-Cloud-–-Server-Owners-Guide) | All settings in the local app and web app, webhook setup, Plex sync, and more. |
+| [Friends Guide](https://github.com/softerfish/seekandwatch/wiki/SeekAndWatch-Cloud-–-Friends-Guide) | How to register, browse, request, and check request status. |
 
-**Always include:** What you did, what happened, and (for bugs) browser/device and any error text or screenshot.
+---
 
-Thank you for helping make SeekAndWatch better.
+## Troubleshooting
+
+### Requests never show up in the local app
+- Check that the API key is correct in **Requests Settings**.
+- Ensure **Enable cloud sync** is checked.
+- Make sure the local app is running and can reach the internet.
+- Regenerate the key on the cloud if needed (that invalidates the old one).
+
+### "Invalid key" or cloud returns an error
+- Regenerate the API key on the cloud dashboard.
+- Paste the new key in the local app's Requests Settings and save.
+
+### Friend says "Already requested"
+- That title is already in your queue. You can wait or manually reset/deny it so they can re-request.
+
+### Approved request didn't go to Radarr/Sonarr
+- Check your handler settings (Radarr/Sonarr URL and API key) in the local app's **Settings → APIs & Connections**.
+- Check the **Logs** page for errors.
+
+### Friend can't register
+- Each invite link is usually one-time use. Create a new link and share it again.
+
+### I lost my API key
+- Generate a new key on the cloud dashboard; the old one stops working immediately.
+
+---
+
+## Security & Privacy
+
+- **Outbound only** – Your server connects out to the cloud; the cloud never initiates connections to you.
+- **No media access** – The cloud cannot see, stream, or control your Plex library.
+- **Encryption** – All traffic uses HTTPS. Sensitive data (tokens, names) is encrypted at rest.
+- **Revocable** – You can regenerate your API key at any time to cut off access.
+- **Optional sync** – Library sync (for "already owned" filtering) is opt-in and only sends TMDB IDs.
+
+---
+
+## Beta Notice
+
+SeekAndWatch is currently in **beta**. To request access, go to [r/SeekAndWatch](https://www.reddit.com/r/SeekAndWatch/) and either **post for access** or **send a mod a PM**.
