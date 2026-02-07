@@ -6,8 +6,8 @@
 
 | Install method | One-click updater | How to update |
 |----------------|-------------------|----------------|
-| **Normal Docker** (pre-built image or build from source, manual install) | ✅ Yes | Use the version badge in the app, or `docker pull` and recreate the container |
-| **Unraid App Store** (installed via Unraid Community Applications) | ❌ No | Update only through the Unraid App Store |
+| **Normal Docker** (pre-built image or build from source, manual install) | Yes | Use the version badge in the app, or `docker pull` and recreate the container |
+| **Unraid App Store** (installed via Unraid Community Applications) | No | Update only through the Unraid App Store |
 
 **Normal Docker users**  - No issues with auto updating. The one-click updater in the app works for manual Docker installs (including Unraid users who installed via Docker, not the App Store). Your database, backups, and cache are never modified; only app code is updated.
 
@@ -109,8 +109,8 @@ If you installed manually (not via Unraid App Store), you can use the one-click 
 - Restarts the application
 
 **Restrictions:**
-- ❌ **Disabled for Unraid App Store installs** (always shows instruction to update via App Store)
-- ✅ **Available for manual Docker installs** when the app directory is writable (e.g. when you mount your project as `/config`)
+- **Disabled for Unraid App Store installs** (always shows instruction to update via App Store)
+- **Available for manual Docker installs** when the app directory is writable (e.g. when you mount your project as `/config`)
 
 ### Manual Update (Docker Pull)
 
