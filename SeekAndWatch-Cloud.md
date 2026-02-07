@@ -2,7 +2,7 @@
 
 [https://seekandwatch.com](https://seekandwatch.com)
 
-SeekAndWatch Cloud is a **hosted web app** that lets your friends and family request movies and TV shows without needing access to your Plex, Radarr, or Sonarr. You run everything from home—the cloud never connects to your server.
+SeekAndWatch Cloud is a **hosted web app** that lets your friends and family request movies and TV shows without needing access to your Plex, Radarr, or Sonarr. You run everything from home; the cloud never connects to your server.
 
 ---
 
@@ -26,15 +26,15 @@ SeekAndWatch Cloud is a **hosted web app** that lets your friends and family req
 
 1. **Friends** visit the cloud site, browse or search, and click **Request** on titles they want.
 2. **Requests** are stored in the cloud under your account.
-3. **Your local SeekAndWatch app** polls the cloud (every 75–120 seconds by default) and picks up approved requests.
+3. **Your local SeekAndWatch app** polls the cloud (every 75-120 seconds by default) and picks up approved requests.
 4. **Approved items** are automatically sent to Radarr, Sonarr, or Overseerr on your home machine.
-5. **No open ports, VPNs, or reverse proxies** – Your server always connects *out* to the cloud. The cloud never connects *in* to you.
+5. **No open ports, VPNs, or reverse proxies** - Your server always connects *out* to the cloud. The cloud never connects *in* to you.
 
 ### What Stays Private
 
-- **Plex URL and tokens** – Never leave your machine.
-- **Radarr/Sonarr API keys** – Only used locally.
-- **Your media library** – The cloud only knows what you choose to sync (TMDB IDs for "already owned" filtering).
+- **Plex URL and tokens** - Never leave your machine.
+- **Radarr/Sonarr API keys** - Only used locally.
+- **Your media library** - The cloud only knows what you choose to sync (TMDB IDs for "already owned" filtering).
 
 ---
 
@@ -97,11 +97,11 @@ On the cloud Dashboard, go to **Invite Friends** → **Create Invite Link**. Sha
 
 ## Security & Privacy
 
-- **Outbound only** – Your server connects out to the cloud; the cloud never initiates connections to you.
-- **No media access** – The cloud cannot see, stream, or control your Plex library.
-- **Encryption** – All traffic uses HTTPS. Sensitive data (tokens, names) is encrypted at rest.
-- **Revocable** – You can regenerate your API key at any time to cut off access.
-- **Optional sync** – Library sync (for "already owned" filtering) is opt-in and only sends TMDB IDs.
+- **Outbound only** - Your server connects out to the cloud; the cloud never initiates connections to you.
+- **No media access** - The cloud cannot see, stream, or control your Plex library.
+- **Encryption** - All traffic uses HTTPS. Sensitive data (tokens, names) is encrypted at rest.
+- **Revocable** - You can regenerate your API key at any time to cut off access.
+- **Optional sync** - Library sync (for "already owned" filtering) is opt-in and only sends TMDB IDs.
 
 ---
 
