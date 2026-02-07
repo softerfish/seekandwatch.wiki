@@ -8,7 +8,7 @@ SeekAndWatch can talk to Radarr so you can add movies from Smart Discovery (or e
 
 - **Add to Radarr**  - Request a movie from the app; it’s added to Radarr with your chosen root folder and quality profile, and Radarr can search for it.
 - **Media page**  - View your Radarr movies (requested, monitored, downloaded), open them in Radarr, toggle monitored, run search/refresh.
-- **Ownership for Smart Discovery**  - If you enable the **Radarr & Sonarr Scanner** in Settings, movies in Radarr are treated as "owned" and are hidden from Smart Discovery results.
+- **Ownership for Smart Discovery**  - If you enable the **Radarr & Sonarr Scanner** in Settings, movies in Radarr are treated as "owned" and are hidden from Smart Discovery results. Only movies that **have a file** (downloaded) count as owned; movies in Radarr with no file yet ("Not Available") are not considered owned, so you can still see and request them from the app.
 - **Quality profiles**  - The app can list your Radarr quality profiles so you (or the app) can pick one when adding a movie. If none is chosen, it uses the first available profile.
 - **Search / refresh**  - From the Media page you can trigger Radarr search and refresh for a movie.
 
@@ -28,7 +28,7 @@ SeekAndWatch can talk to Radarr so you can add movies from Smart Discovery (or e
 
 - **Add movie**  - You pick a movie (e.g. from Smart Discovery). The app sends Radarr the TMDB ID, title, year, root folder path, quality profile ID, and options (e.g. search for movie). Radarr adds the movie and can start searching.
 - **Media page**  - The app calls Radarr’s API (e.g. `/api/v3/movie`) to list your movies and shows them with links to open in Radarr, monitored status, and actions (search, refresh, etc.).
-- **Ownership**  - The **Radarr & Sonarr Scanner** (Settings) periodically fetches your Radarr movie list and stores TMDB IDs (and titles) in the app. When Smart Discovery builds recommendations, it skips any movie that’s in that list (or in Plex/aliases).
+- **Ownership**  - The **Radarr & Sonarr Scanner** (Settings) periodically fetches your Radarr movie list and stores TMDB IDs (and titles) only for movies that **have a file** (Radarr’s `hasFile`). Movies in Radarr with no file yet are not marked as owned, so they can still appear in Smart Discovery and be requested. When Smart Discovery builds recommendations, it skips any movie that’s in that owned list (or in Plex/aliases).
 
 ---
 
@@ -63,7 +63,7 @@ SeekAndWatch can talk to Radarr so you can add movies from Smart Discovery (or e
 - In Radarr go to Settings → Quality → Quality Profiles and create at least one profile. Reload the app and try adding a movie again.
 
 **"Already in your library"**  
-- The movie is already in Radarr (or considered owned via Plex/Radarr scanner). Check Radarr’s movie list.
+- The movie is already in Radarr **and** has a file (or is considered owned via Plex). Movies in Radarr with no file yet ("Not Available") are not treated as owned; if you see this for such a movie, run a **Force Refresh** on the Radarr & Sonarr Scanner so the app’s cache is updated.
 
 **"Failed to add movie" or error from Radarr**  
 - Check Radarr logs (Settings → General → Logs). Common causes: invalid root folder path, wrong quality profile ID, or Radarr returned an error (e.g. duplicate, validation). The app shows Radarr’s message when it can.
