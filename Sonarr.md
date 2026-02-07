@@ -8,7 +8,7 @@ SeekAndWatch can talk to Sonarr so you can add TV shows from Smart Discovery (or
 
 - **Add to Sonarr**  - Request a show from the app; it’s added to Sonarr with your chosen root folder and quality profile, and Sonarr can search for missing episodes.
 - **Media page**  - View your Sonarr series (requested, monitored, downloaded), open them in Sonarr, toggle monitored, run search/refresh.
-- **Ownership for Smart Discovery**  - If you enable the **Radarr & Sonarr Scanner** in Settings, shows in Sonarr are treated as "owned" and are hidden from Smart Discovery results.
+- **Ownership for Smart Discovery**  - If you enable the **Radarr & Sonarr Scanner** in Settings, shows in Sonarr are treated as "owned" and are hidden from Smart Discovery results. Only shows that **have at least one episode file** count as owned; shows in Sonarr with no episodes yet are not considered owned, so you can still see and request them from the app.
 - **Quality profiles**  - The app can list your Sonarr quality profiles so you (or the app) can pick one when adding a show. If none is chosen, it uses the first available profile.
 - **Search / refresh**  - From the Media page you can trigger Sonarr search and refresh for a series.
 
@@ -66,7 +66,7 @@ SeekAndWatch can talk to Sonarr so you can add TV shows from Smart Discovery (or
 - Sonarr couldn’t find the show by TMDB ID. Check that Sonarr is up to date and that the TMDB ID is correct. Sometimes Sonarr’s index needs a moment; try again shortly.
 
 **"Already in your library"**  
-- The show is already in Sonarr (or considered owned via Plex/Sonarr scanner). Check Sonarr’s series list.
+- The show is already in Sonarr **and** has at least one episode file (or is considered owned via Plex). Shows in Sonarr with no episodes yet are not treated as owned; if you see this for such a show, run a **Force Refresh** on the Radarr & Sonarr Scanner so the app’s cache is updated.
 
 **"Failed to add show" or error from Sonarr**  
 - Check Sonarr logs (Settings → System → Logs). Common causes: invalid root folder path, wrong quality profile ID, or Sonarr returned an error (e.g. duplicate, validation). The app shows Sonarr’s message when it can.
