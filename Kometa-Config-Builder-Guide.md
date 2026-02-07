@@ -40,6 +40,8 @@ The builder is split into three main sections:
 
 **Live YAML Preview** - Watch your config file build in real-time on the right side as you make changes. It's pretty satisfying, honestly.
 
+**Sample Overlay Preview** - Below the config, a sample poster shows how your selected overlays will look. For Movies you see one poster; for TV you see separate Season and Episode previews, each the same size as the movie poster, so you can judge badge placement and readability before copying the config.
+
 ### The Cool Stuff
 
 #### 📚 Library Templates
@@ -70,7 +72,7 @@ Want to see what changed between your current config and what you saved? Click t
 
 It shows both configs side-by-side so you can spot the differences. Super handy when you're tweaking things and want to make sure you didn't break anything.
 
-#### 📊 Performance Indicators
+#### Performance Indicators
 
 This one's pretty neat. As you select collections and overlays, a blue box appears at the top showing:
 
@@ -176,7 +178,7 @@ Now the fun part. Go to **Tab 3: Libraries**.
 
 ### Step 4: Customize (The Important Part)
 
-See that ⚙️ gear icon next to each option? Click it. This is where the magic happens.
+See that gear icon next to each option? Click it. This is where the magic happens.
 
 **Quick Settings** - The common stuff:
 - **Limit** - Max items in the collection (e.g., "Top 50" instead of everything)
