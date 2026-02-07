@@ -9,7 +9,7 @@ Smart Discovery uses movies or TV shows you like as "seeds" and finds similar st
 - **Personalized recommendations**  - Based on TMDB's "similar" and "recommendations" data for the titles you pick.
 - **Two modes**  - Standard (similar + recommendations) or **I'm Feeling Lucky** (random popular picks, no seeds needed).
 - **Filters**  - Minimum year, minimum rating, genres, Certified Fresh (Rotten Tomatoes) cutoff, future releases only, international/obscure.
-- **Owned items hidden**  - Things you already have in Plex, Radarr, or Sonarr are filtered out so you only see stuff you don't own.
+- **Owned items hidden**  - Things you already have in Plex, or in Radarr/Sonarr **with at least one file** (downloaded), are filtered out so you only see stuff you don't own. Items in Radarr/Sonarr that have no file yet (e.g. "Not Available") are not treated as owned and can still appear in results.
 - **Randomized results**  - Each run gives you a different order so you're not always seeing the same top 10.
 - **Load more**  - Results are paged; you can load more without regenerating.
 
@@ -20,7 +20,7 @@ Smart Discovery uses movies or TV shows you like as "seeds" and finds similar st
 - **TMDB API key**  - Required for Smart Discovery (posters, metadata, recommendations). Add it in **Settings**.
 - **OMDB API key** (optional)  - For Rotten Tomatoes scores and **Certified Fresh** filtering. Add it in **Settings** if you want critic ratings on results.
 - **At least one "seed"**  - For standard mode, pick at least one movie or TV show on the dashboard. For I'm Feeling Lucky you don't need any.
-- **Optional:** Plex, Radarr, and/or Sonarr connected (and optionally the Radarr/Sonarr scanner enabled) so "owned" items are excluded from results.
+- **Optional:** Plex, [Radarr](https://github.com/softerfish/seekandwatch/wiki/Radarr), and/or [Sonarr](https://github.com/softerfish/seekandwatch/wiki/Sonarr) connected (and optionally the Radarr/Sonarr scanner enabled) so "owned" items are excluded from results.
 
 ### How to get API keys
 
@@ -66,9 +66,11 @@ Caches (e.g. TMDB recommendation cache, results cache) are used so repeat runs w
 - **TMDB API key**  - Settings → API Keys → TMDB. Required for Smart Discovery.
 - **OMDB API key** (optional)  - Settings → API Keys → OMDB. For Rotten Tomatoes and Certified Fresh on results.
 - **Plex** (optional)  - Settings → Plex. If connected, Plex library is used to mark items as owned so they don't appear in results.
-- **Radarr / Sonarr** (optional)  - Settings → Radarr & Sonarr. If connected, you can request movies/shows from the results. Enabling the **Radarr & Sonarr Scanner** in settings also marks those items as owned so they’re excluded from recommendations.
+- **Radarr / Sonarr** (optional)  - Settings → Radarr & Sonarr. If connected, you can request movies/shows from the results. Enabling the **Radarr & Sonarr Scanner** in settings also marks those items as owned so they’re excluded from recommendations. See [Radarr](https://github.com/softerfish/seekandwatch/wiki/Radarr) and [Sonarr](https://github.com/softerfish/seekandwatch/wiki/Sonarr).
 
 No extra setup is needed beyond adding your TMDB key and, if you want ownership filtering, connecting Plex and/or enabling the Radarr/Sonarr scanner. Add OMDB if you want critic scores and Certified Fresh.
+
+For installation help, see [Installation & Updates](https://github.com/softerfish/seekandwatch/wiki/Installation-and-Update-Guide).
 
 ---
 
@@ -79,7 +81,7 @@ No extra setup is needed beyond adding your TMDB key and, if you want ownership 
 
 **Everything looks like stuff I already have**  
 - Make sure Plex is connected and the Plex library has been scanned (Settings → Plex, run library scan if needed).  
-- If you use Radarr/Sonarr, enable the **Radarr & Sonarr Scanner** in Settings and run a refresh so the app knows what you have.
+- If you use Radarr/Sonarr, enable the **Radarr & Sonarr Scanner** in Settings and run a refresh so the app knows what you have. Only titles that **have files** (downloaded) in Radarr/Sonarr count as owned; titles in Radarr/Sonarr with no file yet can still appear in results.
 
 **Results are always the same order**  
 - The app shuffles results each time you generate. If you're clicking "Load more" on the same results page, the order is fixed for that session. Generate again from the dashboard to get a new shuffled set.
@@ -104,5 +106,6 @@ No extra setup is needed beyond adding your TMDB key and, if you want ownership 
 | See results, request, load more | Results page |
 | TMDB key | Settings → API Keys |
 | OMDB key (optional) | Settings → API Keys |
-| Plex / Radarr / Sonarr | Settings (for ownership & requests) |
+| Plex / [Radarr](https://github.com/softerfish/seekandwatch/wiki/Radarr) / [Sonarr](https://github.com/softerfish/seekandwatch/wiki/Sonarr) | Settings (for ownership & requests) |
 | Radarr & Sonarr scanner | Settings → Radarr & Sonarr Scanner |
+| [Plex Collections](https://github.com/softerfish/seekandwatch/wiki/Plex-Collections) | Build collections from your discoveries |
