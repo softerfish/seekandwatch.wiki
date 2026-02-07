@@ -1,4 +1,4 @@
-# SeekAndWatch Cloud – Server Owners Guide
+# SeekAndWatch Cloud - Server Owners Guide
 
 This guide covers all settings for server owners in both the **local SeekAndWatch app** and the **SeekAndWatch Cloud web app**.
 
@@ -10,7 +10,7 @@ This guide covers all settings for server owners in both the **local SeekAndWatc
 2. [Local App: APIs & Connections](#local-app-apis--connections)
 3. [Web App: Dashboard](#web-app-dashboard)
 4. [Web App: Settings](#web-app-settings)
-5. [Optional: Instant Sync (Webhook)](#optional-instant-sync-webhook)
+5. [Instant Sync (Webhook) - Recommended](#instant-sync-webhook---recommended)
 6. [Plex Library Sync](#plex-library-sync)
 7. [Inviting Friends](#inviting-friends)
 
@@ -26,12 +26,12 @@ This guide covers all settings for server owners in both the **local SeekAndWatc
 - **Tip:** The key is shown once. Save it somewhere safe.
 
 ### Movies Handler
-- **Radarr** – Approved movies go directly to Radarr.
-- **Overseerr / Jellyseerr** – Approved movies go to Overseerr (which routes to Radarr).
+- **Radarr** - Approved movies go directly to Radarr.
+- **Overseerr / Jellyseerr** - Approved movies go to Overseerr (which routes to Radarr).
 
 ### TV Shows Handler
-- **Sonarr** – Approved TV shows go directly to Sonarr.
-- **Overseerr / Jellyseerr** – Approved shows go to Overseerr (which routes to Sonarr).
+- **Sonarr** - Approved TV shows go directly to Sonarr.
+- **Overseerr / Jellyseerr** - Approved shows go to Overseerr (which routes to Sonarr).
 
 ### Enable cloud sync
 - **Checked:** The app polls the cloud for approved requests and sends them to your handlers.
@@ -39,12 +39,12 @@ This guide covers all settings for server owners in both the **local SeekAndWatc
 
 ### Poll interval min / max (seconds)
 - How often the app checks for new approved requests.
-- **Default:** 75–120 seconds.
+- **Default:** 75-120 seconds.
 - **Minimum:** 30 seconds.
 - Leave blank to use defaults.
 
-### Optional: Webhook settings
-See [Optional: Instant Sync (Webhook)](#optional-instant-sync-webhook) below.
+### Instant sync (webhook) - recommended
+We recommend setting up the webhook for instant sync and fewer calls to the cloud. See [Instant Sync (Webhook) - Recommended](#instant-sync-webhook---recommended) below.
 
 ---
 
@@ -90,22 +90,22 @@ These settings are used when the local app sends approved requests to your servi
 **Location:** [seekandwatch.com/dashboard.php](https://seekandwatch.com/dashboard.php)
 
 ### TMDB Configuration
-- **TMDB API Key** – Enables search and poster images. Get a free key from [themoviedb.org](https://www.themoviedb.org/).
-- **Test** – Verify your key works.
+- **TMDB API Key** - Enables search and poster images. Get a free key from [themoviedb.org](https://www.themoviedb.org/).
+- **Test** - Verify your key works.
 
 ### Sync my library
-- **Last run** – When the library was last synced from Plex.
-- **Status** – Idle, Running, or Completed.
-- **Auto-sync from Plex** – Set an interval (12h, 24h, 48h, weekly) for automatic syncing.
-- **Sync from Plex now** – Manually trigger a sync.
+- **Last run** - When the library was last synced from Plex.
+- **Status** - Idle, Running, or Completed.
+- **Auto-sync from Plex** - Set an interval (12h, 24h, 48h, weekly) for automatic syncing.
+- **Sync from Plex now** - Manually trigger a sync.
 
 ### Local Server Connection
-- **Generate New Key** – Creates a new API key for your local app. Invalidates any existing key.
-- **Copy** – Copy the key to paste in your local app.
+- **Generate New Key** - Creates a new API key for your local app. Invalidates any existing key.
+- **Copy** - Copy the key to paste in your local app.
 
 ### Invite Friends
-- **Create Invite Link** – Generate a one-time link to share with friends.
-- **Import from Plex** – If you've linked Plex, import friends from your Plex server to send invites.
+- **Create Invite Link** - Generate a one-time link to share with friends.
+- **Import from Plex** - If you've linked Plex, import friends from your Plex server to send invites.
 
 ### News & Announcements
 - Post messages that appear on your friends' dashboards.
@@ -122,19 +122,19 @@ These settings are used when the local app sends approved requests to your servi
 **Location:** [seekandwatch.com/settings.php](https://seekandwatch.com/settings.php)
 
 ### Account Info
-- **First Name** – How you're addressed.
-- **Email** – For login and notifications.
-- **Current Password** – Required to save changes.
+- **First Name** - How you're addressed.
+- **Email** - For login and notifications.
+- **Current Password** - Required to save changes.
 
 ### Change Password
 - Set a new password (minimum 8 characters).
 
 ### Plex Account
-- **Link with Plex** – Connect your Plex account for:
+- **Link with Plex** - Connect your Plex account for:
   - Signing in with Plex.
   - Syncing your library from the cloud.
   - Importing friends to send invites.
-- **Unlink Plex account** – Disconnect your Plex account.
+- **Unlink Plex account** - Disconnect your Plex account.
 
 ### Notification Preferences
 | Notification | Default | Description |
@@ -155,53 +155,73 @@ These settings are used when the local app sends approved requests to your servi
 
 ---
 
-## Optional: Instant Sync (Webhook)
+## Instant Sync (Webhook) - Recommended
 
-By default, the local app **polls** the cloud every 75–120 seconds. If you want approved requests to sync **instantly**, you can set up a webhook.
+**We recommend using the webhook** for instant sync and to reduce load on the SeekAndWatch Cloud server. With the webhook enabled, the cloud pushes approved requests to your app immediately instead of your app polling every 75-120 seconds. Polling is still used as a **backup** about once every 30-45 minutes in case a webhook delivery fails.
 
-### How It Works
+Full configuration guide (including screens and FAQs): [SeekAndWatch Cloud - Server Owners Guide (Wiki)](https://github.com/softerfish/seekandwatch/wiki/SeekAndWatch-Cloud-%E2%80%93-Server-Owners-Guide).
 
-1. You approve a request on the cloud (web app).
-2. The cloud sends a POST request to your local app's webhook URL.
-3. Your local app immediately processes the approved request.
+---
 
-### Requirements
+### How it works
 
-- Your local app must be reachable from the internet (or from your browser if same network).
-- **Same network (LAN):** Use your local IP (e.g. `http://192.168.1.50:5050`).
-- **Different network:** You need a public URL (reverse proxy, tunnel like Cloudflare Tunnel, Tailscale, etc.).
+1. You (or a friend) approve a request on the cloud (web app).
+2. The **cloud** sends a POST request to your local app’s webhook URL (the URL you configure in Requests Settings).
+3. Your **local app** receives it and immediately adds the title to Radarr/Sonarr or Overseerr.
+4. If the webhook is not reachable, the app still picks up approved requests via **backup polling** every 30-45 minutes (so you don’t need to open ports for poll-only; webhook is optional but recommended).
 
-### Setup Steps
+---
 
-#### 1. In the Local App (Requests Settings)
+### How to configure
+
+#### 1. In the local app (Requests Settings)
 
 | Setting | Value |
-|---------|-------|
-| **Local app URL** | The URL where your local app can be reached. E.g. `http://192.168.1.50:5050` (LAN) or `https://seekandwatch.yourdomain.com` (public). |
-| **Webhook secret** | A password/secret that the cloud sends with each webhook call. You make this up. |
+|--------|--------|
+| **Local app URL** | The URL where your local app can be reached. Examples: `http://192.168.1.50:5050` (LAN only), or a public URL like `https://seekandwatch.yourdomain.com` (tunnel or reverse proxy). |
+| **Webhook secret** | A password you choose. The cloud sends it in the `X-Webhook-Secret` header; only requests with this secret are accepted. |
 
-#### 2. Save Settings
+#### 2. Save settings
 
-When you save, the local app registers the webhook URL and secret with the cloud.
+When you save, the local app registers the webhook URL and secret with the cloud. Your **poll interval** (min/max seconds) is ignored while the webhook is configured; the app uses a 30-45 minute backup poll instead to reduce server calls.
 
-#### 3. Test It
+#### 3. Test it
 
-1. Go to the cloud web app.
-2. Make a test request (or use an existing one).
-3. Approve the request.
-4. The cloud will POST to your webhook URL.
-5. Your local app should receive it and process immediately.
+1. Open the cloud web app and approve a test request.
+2. The cloud POSTs to your webhook URL.
+3. Your local app should process it within seconds. Check **Last 20 imported** on the Requests Settings page to confirm.
+
+---
+
+### FAQs
+
+**Do I have to be on the same network as the person approving?**  
+No. The person approving can be anywhere. The cloud server (on the internet) must be able to reach the URL you configured. If that URL is only on your LAN (e.g. `http://192.168.1.50:5050`), the cloud cannot reach it; use a public URL (tunnel or reverse proxy) for webhooks to work from anywhere.
+
+**Does polling stop when the webhook is enabled?**  
+Polling is not disabled; it runs as a **backup** about once every 30-45 minutes. That way, if a webhook delivery fails (e.g. your app was briefly offline), the next poll still picks up approved requests. This also keeps cloud API calls low compared to polling every 75-120 seconds.
+
+**Same network (LAN) vs different network?**  
+- **Same network:** Use your local IP (e.g. `http://192.168.1.50:5050`). Only devices (and the cloud, if it could reach it) on that network can hit the URL; in practice the cloud is on the internet, so for the cloud to reach you, you need a public URL or tunnel.  
+- **Different network / from anywhere:** Use a public URL: reverse proxy, or a tunnel (e.g. Cloudflare Tunnel, Tailscale, ngrok).
+
+**What if the webhook URL is unreachable?**  
+The app falls back to backup polling (every 30-45 min when webhook is configured). Check **Last 20 imported** to see whether items are coming in via `webhook_approved` or `poll_approved`.
+
+---
 
 ### Troubleshooting
 
 | Problem | Solution |
-|---------|----------|
-| Webhook never fires | Check that the URL is reachable from outside your network (if not same LAN). |
-| "Unauthorized" or "Invalid secret" | Make sure the secret in the local app matches exactly. |
-| Still using poll | If webhook fails, the app falls back to polling. Check logs. |
-| Firewall blocking | Open port 5050 (or your app's port) on your firewall/router. |
+|--------|----------|
+| Webhook never fires | Ensure the URL is reachable from the internet (use a tunnel or reverse proxy if not on same network). |
+| "Unauthorized" or "Invalid secret" | Ensure the webhook secret in the local app matches exactly what the cloud sends. |
+| Items only via poll | Webhook delivery may be failing; check firewall, URL, and **Last 20 imported** (source column). |
+| Firewall blocking | Open the app’s port (e.g. 5050) or use a tunnel that doesn’t require opening ports. |
 
-### Security Notes
+---
+
+### Security notes
 
 - The webhook secret is sent in the `X-Webhook-Secret` header. Only requests with the correct secret are processed.
 - Use HTTPS for public URLs to protect the secret in transit.
@@ -264,4 +284,4 @@ If you've linked Plex:
 
 ### What Friends Can Do
 
-See [Friends Guide](https://github.com/softerfish/seekandwatch/wiki/SeekAndWatch-Cloud-–-Friends-Guide) for details on what friends see and can do.
+See [Friends Guide](https://github.com/softerfish/seekandwatch/wiki/SeekAndWatch-Cloud-Friends-Guide) for details on what friends see and can do.
