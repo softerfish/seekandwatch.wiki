@@ -11,7 +11,7 @@ SeekAndWatch is a powerful tool that helps you discover, organize, and manage yo
 - **Smart Discovery** - Find movies and TV shows based on what you like; seeds, filters, and I'm Feeling Lucky
 - **Radarr & Sonarr** - Add movies/shows from the app, view your libraries on the Media page, use them for "owned" filtering in Smart Discovery
 - **SeekAndWatch Cloud** (beta) - Hosted option so friends and family can request from your Plex server without needing access to your apps; you approve or deny in the local app; requests sync to Radarr, Sonarr, or Overseerr. Zero port forwarding.
-- **Plex Collections** – Preset and custom collections, visibility (Home / Library / Friends), Library Browser, bulk import
+- **Plex Collections** - Preset and custom collections, visibility (Home / Library / Friends), Library Browser, bulk import
 - **Kometa Integration** - Visual builder for Kometa config files (no YAML editing required!)
 - **Tautulli Integration** - See what's trending on your server
 - **Blocklist Management** - Keep track of what you don't want to see
@@ -24,7 +24,7 @@ SeekAndWatch is a powerful tool that helps you discover, organize, and manage yo
 ### New to SeekAndWatch?
 
 1. **Installation** - Get SeekAndWatch up and running on your system
-   - See: [Installation & Updates Guide](https://github.com/softerfish/seekandwatch/wiki/Installation-&-Update-Guide)
+   - See: [Installation & Updates Guide](https://github.com/softerfish/seekandwatch/wiki/Installation-and-Update-Guide)
 
 2. **Initial Setup** - Configure your connections and API keys
    - Plex URL and Token (optional but recommended for ownership filtering)
@@ -43,7 +43,7 @@ SeekAndWatch is a powerful tool that helps you discover, organize, and manage yo
 ## Documentation
 
 ### Getting Started
-- **[Installation & Updates](https://github.com/softerfish/seekandwatch/wiki/Installation-&-Update-Guide)** - How to install, update, and troubleshoot SeekAndWatch
+- **[Installation & Updates](https://github.com/softerfish/seekandwatch/wiki/Installation-and-Update-Guide)** - How to install, update, and troubleshoot SeekAndWatch
   - Installation process
   - One-click updater (manual installs)
   - Unraid App Store installation
@@ -60,21 +60,21 @@ SeekAndWatch is a powerful tool that helps you discover, organize, and manage yo
 - **[Sonarr](https://github.com/softerfish/seekandwatch/wiki/Sonarr)** - Add TV shows from the app, view your Sonarr library, ownership for Smart Discovery
 
 ### Plex Collections
-- **[Plex Collections](https://github.com/softerfish/seekandwatch/wiki/Plex-Collections)** – Presets, visibility (Home / Library / Friends), Library Browser, custom builders, bulk import
+- **[Plex Collections](https://github.com/softerfish/seekandwatch/wiki/Plex-Collections)** - Presets, visibility (Home / Library / Friends), Library Browser, custom builders, bulk import
   - What you get, what you need, how it works
   - How to run presets, change visibility, create from lists, troubleshoot
 
 ### SeekAndWatch Cloud
-- **[SeekAndWatch Cloud](https://github.com/softerfish/seekandwatch/wiki/SeekAndWatch-Cloud)** – Let friends request movies and TV shows without access to your apps
+- **[SeekAndWatch Cloud](https://github.com/softerfish/seekandwatch/wiki/SeekAndWatch-Cloud)** - Let friends request movies and TV shows without access to your apps
   - How it works, quick start, troubleshooting
-  - **[Server Owners Guide](https://github.com/softerfish/seekandwatch/wiki/SeekAndWatch-Cloud-–-Server-Owners-Guide)** – All settings (local app and web app), webhook setup, Plex sync, inviting friends
-  - **[Friends Guide](https://github.com/softerfish/seekandwatch/wiki/SeekAndWatch-Cloud-–-Friends-Guide)** – How to register, browse, request, and check status
+  - **[Server Owners Guide](https://github.com/softerfish/seekandwatch/wiki/SeekAndWatch-Cloud-Server-Owners-Guide)** - All settings (local app and web app), webhook setup, Plex sync, inviting friends
+  - **[Friends Guide](https://github.com/softerfish/seekandwatch/wiki/SeekAndWatch-Cloud-Friends-Guide)** - How to register, browse, request, and check status
 
 ### Kometa Config Builder
 - **[Kometa Config Builder Guide](https://github.com/softerfish/seekandwatch/wiki/Kometa-Config-Builder-Guide)**: Complete guide to using the visual Kometa builder
   - Features overview, step-by-step usage, library templates
   - Import/export configs, performance indicators, troubleshooting
-- **[Kometa YAML Spacing Reference](https://github.com/softerfish/seekandwatch/wiki/Kometa-YAML-Spacing-Reference)** – YAML spacing and formatting reference if you edit configs by hand
+- **[Kometa YAML Spacing Reference](https://github.com/softerfish/seekandwatch/wiki/Kometa-YAML-Spacing-Reference)** - YAML spacing and formatting reference if you edit configs by hand
 
 ---
 
@@ -94,11 +94,11 @@ View and manage your requested and downloaded content. Connect Radarr and Sonarr
 
 ### Plex Collections
 
-- **Preset collections** – 140+ ready-made lists (decades, genres, studios, themes, international, awards). Collapsible categories so you can focus on what you use.
+- **Preset collections** - 140+ ready-made lists (decades, genres, studios, themes, international, awards). Collapsible categories so you can focus on what you use.
 - **Visibility**: Home, Library recommended, and Friends checkboxes on every collection; changes apply to Plex right away (no need to run the collection again).
-- **Library Browser** – Live view of all collections on your Plex server with the same visibility toggles. In Plex you can reorder and change options under Settings → Manage → Libraries → Manage Recommendations.
+- **Library Browser** - Live view of all collections on your Plex server with the same visibility toggles. In Plex you can reorder and change options under Settings → Manage → Libraries → Manage Recommendations.
 - **Custom builders**: Create collections from filters (genre, year, rating, keywords) without YAML.
-- **Bulk list import** – Paste a list of titles, match to Plex, and create one collection. Great for shared or “best of” lists.
+- **Bulk list import** - Paste a list of titles, match to Plex, and create one collection. Great for shared or “best of” lists.
 - **Sync mode**: Append (grow only) or Sync (strict) per preset. Delete from the app and optionally from Plex.
 
 See [Plex Collections](https://github.com/softerfish/seekandwatch/wiki/Plex-Collections) for the full guide.
@@ -156,7 +156,7 @@ Your command center:
 ### Found a Bug?
 
 If something isn't working as expected:
-1. Check the [Installation & Updates](https://github.com/softerfish/seekandwatch/wiki/Installation-&-Update-Guide) troubleshooting section
+1. Check the [Installation & Updates](https://github.com/softerfish/seekandwatch/wiki/Installation-and-Update-Guide) troubleshooting section
 2. Check [Smart Discovery](https://github.com/softerfish/seekandwatch/wiki/Smart-Discovery), [Plex Collections](https://github.com/softerfish/seekandwatch/wiki/Plex-Collections), [Radarr](https://github.com/softerfish/seekandwatch/wiki/Radarr), or [Sonarr](https://github.com/softerfish/seekandwatch/wiki/Sonarr) if it's about those features
 3. Check the [Kometa Builder](https://github.com/softerfish/seekandwatch/wiki/Kometa-Config-Builder-Guide) or [Plex Collections](https://github.com/softerfish/seekandwatch/wiki/Plex-Collections) troubleshooting sections
 4. Review your settings and API keys
@@ -193,11 +193,11 @@ If something isn't working as expected:
 
 Ready to dive in? Here's a suggested path:
 
-1. **Install SeekAndWatch** - [Installation & Updates](https://github.com/softerfish/seekandwatch/wiki/Installation-&-Update-Guide)
+1. **Install SeekAndWatch** - [Installation & Updates](https://github.com/softerfish/seekandwatch/wiki/Installation-and-Update-Guide)
 2. **Configure Settings** - TMDB key (required), Plex/Radarr/Sonarr and other keys as needed
 3. **Try Smart Discovery** - [Smart Discovery](https://github.com/softerfish/seekandwatch/wiki/Smart-Discovery)
 4. **Optional: Radarr/Sonarr** - [Radarr](https://github.com/softerfish/seekandwatch/wiki/Radarr), [Sonarr](https://github.com/softerfish/seekandwatch/wiki/Sonarr)  - request content and view libraries on the Media page
-5. **Build collections** – [Plex Collections](https://github.com/softerfish/seekandwatch/wiki/Plex-Collections) for presets and visibility; [Kometa Config Builder](https://github.com/softerfish/seekandwatch/wiki/Kometa-Config-Builder-Guide) for templates, imports, comparisons
+5. **Build collections** - [Plex Collections](https://github.com/softerfish/seekandwatch/wiki/Plex-Collections) for presets and visibility; [Kometa Config Builder](https://github.com/softerfish/seekandwatch/wiki/Kometa-Config-Builder-Guide) for templates, imports, comparisons
 
 ---
 
@@ -218,10 +218,10 @@ When you create a new wiki page on GitHub, the URL slug is the page title with s
 | Wiki slug | Create wiki page titled |
 |-----------|-------------------------|
 | **Welcome-to-SeekAndWatch** | Home / welcome page |
-| **Installation-&-Update-Guide** | Installation & Update Guide |
+| **Installation-and-Update-Guide** | Installation & Update Guide |
 | **SeekAndWatch-Cloud** | SeekAndWatch Cloud |
-| **SeekAndWatch-Cloud-–-Server-Owners-Guide** | SeekAndWatch Cloud – Server Owners Guide |
-| **SeekAndWatch-Cloud-–-Friends-Guide** | SeekAndWatch Cloud – Friends Guide |
+| **SeekAndWatch-Cloud-Server-Owners-Guide** | SeekAndWatch Cloud - Server Owners Guide |
+| **SeekAndWatch-Cloud-Friends-Guide** | SeekAndWatch Cloud - Friends Guide |
 | **Kometa-Config-Builder-Guide** | Kometa Config Builder Guide |
 | Smart-Discovery | Smart Discovery |
 | Radarr | Radarr |
