@@ -36,6 +36,12 @@ SeekAndWatch Cloud is a **hosted web app** that lets your friends and family req
 - **Radarr/Sonarr API keys** - Only used locally.
 - **Your media library** - The cloud only knows what you choose to sync (TMDB IDs for "already owned" filtering).
 
+### Features at a glance
+
+- **Friends:** Dashboard with "Your requests" carousel (pending + recently filled; filled items drop off after 7 days), "You have X pending request(s)" summary with link to My History, request notes when requesting, weekly digest email (default on), and friendly empty states when there's nothing to show.
+- **Owners:** Dashboard with pending requests, request stats in Admin (most requested titles, most active requesters, requests this month), global announcements for all users, weekly digest email (default on), Plex library sync, and invite links.
+- **Both:** Per-event email notifications (new request, request filled, login from new device, etc.) and optional weekly digest (one summary email per week). All notification toggles are in Settings → Notifications.
+
 ---
 
 ## Quick Start
@@ -92,6 +98,9 @@ On the cloud Dashboard, go to **Invite Friends** → **Create Invite Link**. Sha
 
 ### I lost my API key
 - Generate a new key on the cloud dashboard; the old one stops working immediately.
+
+### I'm not getting the weekly digest email
+- The digest is sent by the cloud once per week (e.g. Sunday). Ensure "Weekly digest email" is checked in Settings → Notifications (default is on). If the cloud admin has not set up the weekly digest cron job, the digest will not be sent. Ask the server owner or cloud admin to confirm.
 
 ---
 
