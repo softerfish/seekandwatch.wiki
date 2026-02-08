@@ -13,6 +13,7 @@ This guide covers all settings for server owners in both the **local SeekAndWatc
 5. [Instant Sync (Webhook) - Recommended](#instant-sync-webhook---recommended)
 6. [Plex Library Sync](#plex-library-sync)
 7. [Inviting Friends](#inviting-friends)
+8. [FAQ](#faq)
 
 ---
 
@@ -107,9 +108,16 @@ These settings are used when the local app sends approved requests to your servi
 - **Create Invite Link** - Generate a one-time link to share with friends.
 - **Import from Plex** - If you've linked Plex, import friends from your Plex server to send invites.
 
-### News & Announcements
-- Post messages that appear on your friends' dashboards.
-- Pin important announcements to keep them at the top.
+### News & Announcements (global announcements)
+- Post a short message (e.g. "Server maintenance tonight 8-10pm") that appears once on the dashboard for all users (friends and owners). Cuts down "why isn't it working?" questions. You can delete old announcements from the list.
+- In some setups this is under **Admin → Admin Home → Global Announcements**.
+
+### Request stats (Admin)
+- If you have admin access: **Admin → Admin Home** shows a **Request stats** card with:
+  - **Requests this month** - Count of requests created in the current month.
+  - **Most requested titles** - Top titles by request count (with type and count).
+  - **Most active requesters** - Who's requesting the most (with request count).
+- Helps you see what's popular and who's most engaged.
 
 ### Pending Requests
 - See a quick count of pending requests.
@@ -142,6 +150,7 @@ These settings are used when the local app sends approved requests to your servi
 | Email me when someone requests something | ON | Get notified of new requests. |
 | Email me when I request something myself | OFF | Get notified of your own test requests. |
 | Email me when my request is filled | ON | (For friends) Notified when request is ready. |
+| **Weekly digest email** | ON | One email per week with a summary (e.g. new requests to approve, requests filled this week, new in library). Turn off in Settings → Notifications if you prefer not to get it. |
 | Email me when I log in from a new device | ON | Security alert for new logins. |
 | Password changed | ON | Confirmation when password changes. |
 | Email changed | ON | Confirmation when email changes. |
@@ -159,7 +168,7 @@ These settings are used when the local app sends approved requests to your servi
 
 **We recommend using the webhook** for instant sync and to reduce load on the SeekAndWatch Cloud server. With the webhook enabled, the cloud pushes approved requests to your app immediately instead of your app polling every 75-120 seconds. Polling is still used as a **backup** about once every 30-45 minutes in case a webhook delivery fails.
 
-Full configuration guide (including screens and FAQs): [SeekAndWatch Cloud - Server Owners Guide (Wiki)](https://github.com/softerfish/seekandwatch/wiki/SeekAndWatch-Cloud-%E2%80%93-Server-Owners-Guide).
+Full configuration guide (including screens and FAQs): [SeekAndWatch Cloud - Server Owners Guide (Wiki)](https://github.com/softerfish/seekandwatch/wiki/SeekAndWatch-Cloud-Server-Owners-Guide).
 
 ---
 
@@ -266,8 +275,8 @@ Library sync lets the cloud know what you already own so friends see "Available"
 ### Create an Invite Link
 
 1. Go to the cloud Dashboard.
-2. Click **Invite Friends** → **Create Invite Link**.
-3. Copy the link and share it (email, message, etc.).
+2. Click **Invite Friends** → **Create Invite Link** (or **Manage Friends** → **Create invite** in some setups).
+3. Copy the link and share it (email, message, etc.). You'll get an email copy of the link if "Copy of invite link when I create one" is on in Settings → Notifications.
 
 ### Import from Plex
 
@@ -282,6 +291,30 @@ If you've linked Plex:
 - You can create multiple links.
 - Revoke access by removing the friend from your account (if supported).
 
+### Request notes
+
+Friends can add an optional note when requesting (e.g. "season 2 only" or "prefer 4K"). You see the note when approving the request. Notes are cleared when the request is filled or denied.
+
 ### What Friends Can Do
 
-See [Friends Guide](https://github.com/softerfish/seekandwatch/wiki/SeekAndWatch-Cloud-Friends-Guide) for details on what friends see and can do.
+Friends see: **Your requests** carousel (pending + recently filled; filled items drop off after 7 days), **You have X pending request(s)** summary with link to My History, **Recently added** (titles you marked available), request notes when requesting, weekly digest email (default on), and friendly empty states. See [Friends Guide](SEEKANDWATCH_CLOUD_FRIENDS.md) for full details.
+
+---
+
+## FAQ
+
+### Where do I see request stats?
+
+**Admin → Admin Home.** The "Request stats" card shows requests this month, most requested titles (with type and count), and most active requesters. Helps you see what's popular and who's most engaged.
+
+### What is the weekly digest?
+
+One email per week with a short summary: e.g. new requests to approve, requests filled this week, and new in library. Default is on for owners and friends. Turn it off in Settings → Notifications if you don't want it. The cloud must run a weekly cron job to send it; if you self-host the cloud, see the cloud docs for cron_digest setup.
+
+### What are request notes?
+
+When a friend requests a title they can add an optional note (e.g. "season 2 only"). You see it when approving. Notes are cleared when the request is filled or denied.
+
+### How do I post a message to all users?
+
+Use **News & Announcements** on the Dashboard (or **Admin → Admin Home → Global Announcements** in some setups). Type your message (e.g. "Server maintenance tonight 8-10pm") and post. It appears once on the dashboard for all users.
