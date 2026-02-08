@@ -51,9 +51,12 @@ If the server owner uses Plex and you have a Plex account:
 
 After logging in, you'll see the Dashboard with:
 - **Search bar** - Find movies and TV shows.
-- **Trending** - Popular titles.
-- **Your requests** - Quick view of what you've requested.
-- **News** - Announcements from the server owner.
+- **Trending** - Popular titles (and other browse carousels).
+- **Your requests** - First carousel: your pending requests and recently filled ones. Each shows status (Pending or Filled). Filled items stay in this carousel for 7 days after they're marked ready, then drop off. If you have no requests yet, you'll see a friendly message like "No requests yet. Request something from the browse view."
+- **Your pending summary** - When you have pending requests, a line above the carousels says "You have X pending request(s). View status" with a link to My History.
+- **Recently added** - Titles the owner recently marked available (new in library).
+- **News** - Announcements from the server owner (e.g. maintenance notices).
+- **Empty states** - When there are no search results, no genre selected, or nothing in a carousel, you'll see short, friendly copy and a clear next step (e.g. "No results. Try different keywords or browse trending below.").
 
 ### How to Search
 
@@ -77,8 +80,9 @@ After logging in, you'll see the Dashboard with:
 ### How to Request
 
 1. Search for or browse to a title.
-2. Click the **Request** button.
-3. You'll see a confirmation: "Requested!"
+2. (Optional) Add a **request note** (e.g. "season 2 only" or "prefer 4K"). The server owner sees this when approving. Notes are cleared when the request is filled or denied.
+3. Click the **Request** button.
+4. You'll see a confirmation: "Requested!"
 
 ### What Happens Next
 
@@ -96,20 +100,23 @@ Some server owners may set limits (e.g. 5 requests per week). If you hit a limit
 
 ### My Requests / My History
 
-Go to **My History** (or the Requests section on the Dashboard) to see:
+Go to **My History** (or click "View status" in the pending summary on the Dashboard) to see:
 
 | Status | Meaning |
 |--------|---------|
 | **Pending** | Waiting for the owner to process. |
 | **Approved** | The owner approved it; it's being downloaded. |
-| **Available** / **Completed** | Ready to watch on Plex! |
+| **Available** / **Completed** / **Filled** | Ready to watch on Plex! |
 | **Denied** | The owner declined the request. |
+
+The **Your requests** carousel on the Dashboard shows the same items: pending plus filled (filled items disappear from the carousel 7 days after they're marked ready).
 
 ### Notifications
 
-If you've enabled email notifications, you'll get an email when:
+If you've enabled email notifications, you'll get emails when:
 - Your request is filled (ready to watch).
 - The owner posts an announcement.
+- **Weekly digest** (default on): one email per week with a short summary (e.g. how many requests were filled for you, how many new titles were added to the library). Turn it off in Settings → Notifications if you prefer not to get it.
 
 ---
 
@@ -135,6 +142,7 @@ If you've enabled email notifications, you'll get an email when:
 | Notification | Default | Description |
 |--------------|---------|-------------|
 | Email me when my request is filled | ON | Get notified when a request is ready. |
+| **Weekly digest email** | ON | One email per week with a summary (e.g. requests filled for you, new in library). Turn off if you prefer not to get it. |
 | Email me when I log in from a new device | ON | Security alert. |
 | Password changed | ON | Confirmation email. |
 | Email changed | ON | Confirmation email. |
@@ -155,6 +163,22 @@ If supported, you can add a **passkey** for passwordless login:
 ### Can I see what's already on the server?
 
 Yes! If the server owner has synced their library, you'll see **Available** badges on titles they already have.
+
+### What is the weekly digest?
+
+One email per week with a short summary: e.g. how many requests were filled for you and how many new titles were added to the library. Default is on. Turn it off in Settings → Notifications if you don't want it.
+
+### How do I turn off the weekly digest?
+
+Settings → Notifications → uncheck "Weekly digest email" → Save.
+
+### When do filled items disappear from "Your requests" on the dashboard?
+
+Filled items stay in the "Your requests" carousel for 7 days after they're marked ready, then they drop off. Until then they show as "Approved (Filled)" or similar. You can always see full history in My History.
+
+### What are request notes?
+
+When you request a title you can add an optional note (e.g. "season 2 only" or "prefer 4K"). The server owner sees it when approving. Notes are cleared when the request is filled or denied.
 
 ### Why does it say "Already requested"?
 
