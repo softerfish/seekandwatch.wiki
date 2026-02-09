@@ -40,7 +40,7 @@ SeekAndWatch Cloud is a **hosted web app** that lets your friends and family req
 
 - **Friends:** Dashboard with "Your requests" carousel (pending + recently filled; filled items drop off after 7 days), "You have X pending request(s)" summary with link to My History, request notes when requesting, weekly digest email (default on), and friendly empty states when there's nothing to show.
 - **Owners:** Dashboard with pending requests, request stats in Admin (most requested titles, most active requesters, requests this month), global announcements for all users, weekly digest email (default on), Plex library sync, and invite links.
-- **Both:** Per-event email notifications (new request, request filled, login from new device, etc.) and optional weekly digest (one summary email per week). All notification toggles are in Settings → Notifications.
+- **Both:** Per-event email notifications (new request, request filled, login from new device, etc.) and optional weekly digest (one summary email per week). All notification toggles are in Settings -> Notifications.
 
 ---
 
@@ -54,14 +54,14 @@ On the cloud **Dashboard**, find **Local Server Connection** and click **Generat
 
 ### 3. Connect Your Local App
 In your **local SeekAndWatch app**:
-1. Go to **Sidebar → SeekAndWatch Cloud → Requests Settings**.
+1. Go to **Sidebar -> SeekAndWatch Cloud -> Requests Settings**.
 2. Paste the API key.
 3. Choose handlers (Radarr/Sonarr or Overseerr).
 4. Check **Enable cloud sync**.
 5. Save.
 
 ### 4. Invite Friends
-On the cloud Dashboard, go to **Invite Friends** → **Create Invite Link**. Share the link; friends use it to register and start requesting.
+On the cloud Dashboard, go to **Invite Friends** -> **Create Invite Link**. Share the link; friends use it to register and start requesting.
 
 ---
 
@@ -69,8 +69,8 @@ On the cloud Dashboard, go to **Invite Friends** → **Create Invite Link**. Sha
 
 | Guide | Description |
 |-------|-------------|
-| [Server Owners Guide](SEEKANDWATCH_CLOUD_SERVER_OWNERS.md) | All settings in the local app and web app, webhook setup, Plex sync, and more. |
-| [Friends Guide](SEEKANDWATCH_CLOUD_FRIENDS.md) | How to register, browse, request, and check request status. |
+| [Server Owners Guide](https://github.com/softerfish/seekandwatch/wiki/SeekAndWatch-Cloud-Server-Owners-Guide) | All settings in the local app and web app, webhook setup, Plex sync, and more. |
+| [Friends Guide](https://github.com/softerfish/seekandwatch/wiki/SeekAndWatch-Cloud-Friends-Guide) | How to register, browse, request, and check request status. |
 
 ---
 
@@ -90,7 +90,7 @@ On the cloud Dashboard, go to **Invite Friends** → **Create Invite Link**. Sha
 - That title is already in your queue. You can wait or manually reset/deny it so they can re-request.
 
 ### Approved request didn't go to Radarr/Sonarr
-- Check your handler settings (Radarr/Sonarr URL and API key) in the local app's **Settings → APIs & Connections**.
+- Check your handler settings (Radarr/Sonarr URL and API key) in the local app's **Settings -> APIs & Connections**.
 - Check the **Logs** page for errors.
 
 ### Friend can't register
@@ -100,7 +100,7 @@ On the cloud Dashboard, go to **Invite Friends** → **Create Invite Link**. Sha
 - Generate a new key on the cloud dashboard; the old one stops working immediately.
 
 ### I'm not getting the weekly digest email
-- The digest is sent by the cloud once per week (e.g. Sunday). Ensure "Weekly digest email" is checked in Settings → Notifications (default is on). If the cloud admin has not set up the weekly digest cron job, the digest will not be sent. Ask the server owner or cloud admin to confirm.
+- The digest is sent by the cloud once per week (e.g. Sunday). Ensure "Weekly digest email" is checked in Settings -> Notifications (default is on). If the cloud admin has not set up the weekly digest cron job, the digest will not be sent. Ask the server owner or cloud admin to confirm.
 
 ---
 
