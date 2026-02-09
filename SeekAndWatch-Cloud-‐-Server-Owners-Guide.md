@@ -19,11 +19,11 @@ This guide covers all settings for server owners in both the **local SeekAndWatc
 
 ## Local App: Requests Settings
 
-**Location:** Sidebar → SeekAndWatch Cloud → Requests Settings
+**Location:** Sidebar -> SeekAndWatch Cloud -> Requests Settings
 
 ### SeekAndWatch Cloud API Key
 - **What it is:** A secret key that links your local app to your cloud account.
-- **Where to get it:** Cloud Dashboard → Local Server Connection → Generate New Key.
+- **Where to get it:** Cloud Dashboard -> Local Server Connection -> Generate New Key.
 - **Tip:** The key is shown once. Save it somewhere safe.
 
 ### Movies Handler
@@ -51,7 +51,7 @@ We recommend setting up the webhook for instant sync and fewer calls to the clou
 
 ## Local App: APIs & Connections
 
-**Location:** Sidebar → Settings → APIs & Connections
+**Location:** Sidebar -> Settings -> APIs & Connections
 
 These settings are used when the local app sends approved requests to your services.
 
@@ -59,7 +59,7 @@ These settings are used when the local app sends approved requests to your servi
 | Setting | Description |
 |---------|-------------|
 | **URL** | Your Radarr instance (e.g. `http://192.168.1.50:7878`). |
-| **API Key** | Found in Radarr → Settings → General. |
+| **API Key** | Found in Radarr -> Settings -> General. |
 | **Root Folder** | Where movies are stored. |
 | **Quality Profile** | Which profile to use for new movies. |
 
@@ -67,7 +67,7 @@ These settings are used when the local app sends approved requests to your servi
 | Setting | Description |
 |---------|-------------|
 | **URL** | Your Sonarr instance (e.g. `http://192.168.1.50:8989`). |
-| **API Key** | Found in Sonarr → Settings → General. |
+| **API Key** | Found in Sonarr -> Settings -> General. |
 | **Root Folder** | Where TV shows are stored. |
 | **Quality Profile** | Which profile to use for new shows. |
 | **Language Profile** | (Sonarr v3) Which language profile to use. |
@@ -76,7 +76,7 @@ These settings are used when the local app sends approved requests to your servi
 | Setting | Description |
 |---------|-------------|
 | **URL** | Your Overseerr instance (e.g. `http://192.168.1.50:5055`). |
-| **API Key** | Found in Overseerr → Settings → General. |
+| **API Key** | Found in Overseerr -> Settings -> General. |
 
 ### Plex
 | Setting | Description |
@@ -110,10 +110,10 @@ These settings are used when the local app sends approved requests to your servi
 
 ### News & Announcements (global announcements)
 - Post a short message (e.g. "Server maintenance tonight 8-10pm") that appears once on the dashboard for all users (friends and owners). Cuts down "why isn't it working?" questions. You can delete old announcements from the list.
-- In some setups this is under **Admin → Admin Home → Global Announcements**.
+- In some setups this is under **Admin -> Admin Home -> Global Announcements**.
 
 ### Request stats (Admin)
-- If you have admin access: **Admin → Admin Home** shows a **Request stats** card with:
+- If you have admin access: **Admin -> Admin Home** shows a **Request stats** card with:
   - **Requests this month** - Count of requests created in the current month.
   - **Most requested titles** - Top titles by request count (with type and count).
   - **Most active requesters** - Who's requesting the most (with request count).
@@ -150,7 +150,7 @@ These settings are used when the local app sends approved requests to your servi
 | Email me when someone requests something | ON | Get notified of new requests. |
 | Email me when I request something myself | OFF | Get notified of your own test requests. |
 | Email me when my request is filled | ON | (For friends) Notified when request is ready. |
-| **Weekly digest email** | ON | One email per week with a summary (e.g. new requests to approve, requests filled this week, new in library). Turn off in Settings → Notifications if you prefer not to get it. |
+| **Weekly digest email** | ON | One email per week with a summary (e.g. new requests to approve, requests filled this week, new in library). Turn off in Settings -> Notifications if you prefer not to get it. |
 | Email me when I log in from a new device | ON | Security alert for new logins. |
 | Password changed | ON | Confirmation when password changes. |
 | Email changed | ON | Confirmation when email changes. |
@@ -185,10 +185,12 @@ Full configuration guide (including screens and FAQs): [SeekAndWatch Cloud - Ser
 
 #### 1. In the local app (Requests Settings)
 
+**Add your URL** including the path. The cloud will POST to this URL when a request is approved.
+
 | Setting | Value |
 |--------|--------|
-| **Local app URL** | The URL where your local app can be reached. Examples: `http://192.168.1.50:5050` (LAN only), or a public URL like `https://seekandwatch.yourdomain.com` (tunnel or reverse proxy). |
-| **Webhook secret** | A password you choose. The cloud sends it in the `X-Webhook-Secret` header; only requests with this secret are accepted. |
+| **Local app URL** | The **full URL** to your app’s webhook endpoint, including the path. Example: `http://192.168.2.20:5000/api/seekandwatch/approved`. The **host and port may be different for your install** (e.g. `192.168.1.50:5050` or a public URL like `https://seekandwatch.yourdomain.com/api/seekandwatch/approved`). Use the address where this app is reachable from the cloud. |
+| **Webhook secret** | A **random password** you choose (e.g. generate a long random string). The cloud sends it in the `X-Webhook-Secret` header; only requests with this secret are accepted. Use the same value here—do not reuse a password you use elsewhere. |
 
 #### 2. Save settings
 
@@ -268,6 +270,16 @@ Library sync lets the cloud know what you already own so friends see "Available"
 - TMDB IDs for movies and TV shows in your Plex library.
 - Nothing else (no titles, paths, or actual media).
 
+### Library size limits
+
+Each sync adds up to **10,000 movies** and **10,000 TV shows** at a time. Already-imported titles are skipped so the next run can add more; run sync again (or use auto-sync) until your full library is in.
+
+- **Per-type cap per run:** Up to **10,000** movies and **10,000** TV shows are added per sync. Existing owned items are left in place; only *new* IDs (not already imported) are added, up to 10k of each type. So large libraries sync over multiple runs. Server admins can change this (e.g. in Admin → API Throttle or `system_settings.sync_owned_max_ids_per_type`, 500–50,000).
+- **Plex sync run time:** A single Plex sync run is limited to about 30 minutes. Very large libraries may need multiple runs (e.g. hourly cron); items that need TVDB→TMDB resolution are queued and processed over subsequent runs.
+- **Request body size (API sync):** If you sync from the local app via the Cloud API, the request body is limited (default 2 MB). Larger payloads get "Request body too large" (413). Admins can raise `sync_owned_max_body_bytes` (about 512 KB–10 MB) if needed.
+
+If your full library is not all synced, run sync again (or rely on auto-sync); already-imported items are skipped and the next run adds more. To allow more than 10k per type per run, ask your server admin to increase `sync_owned_max_ids_per_type`.
+
 ---
 
 ## Inviting Friends
@@ -275,8 +287,8 @@ Library sync lets the cloud know what you already own so friends see "Available"
 ### Create an Invite Link
 
 1. Go to the cloud Dashboard.
-2. Click **Invite Friends** → **Create Invite Link** (or **Manage Friends** → **Create invite** in some setups).
-3. Copy the link and share it (email, message, etc.). You'll get an email copy of the link if "Copy of invite link when I create one" is on in Settings → Notifications.
+2. Click **Invite Friends** -> **Create Invite Link** (or **Manage Friends** -> **Create invite** in some setups).
+3. Copy the link and share it (email, message, etc.). You'll get an email copy of the link if "Copy of invite link when I create one" is on in Settings -> Notifications.
 
 ### Import from Plex
 
@@ -297,7 +309,7 @@ Friends can add an optional note when requesting (e.g. "season 2 only" or "prefe
 
 ### What Friends Can Do
 
-Friends see: **Your requests** carousel (pending + recently filled; filled items drop off after 7 days), **You have X pending request(s)** summary with link to My History, **Recently added** (titles you marked available), request notes when requesting, weekly digest email (default on), and friendly empty states. See [Friends Guide](SEEKANDWATCH_CLOUD_FRIENDS.md) for full details.
+Friends see: **Your requests** carousel (pending + recently filled; filled items drop off after 7 days), **You have X pending request(s)** summary with link to My History, **Recently added** (titles you marked available), request notes when requesting, weekly digest email (default on), and friendly empty states. See [Friends Guide](https://github.com/softerfish/seekandwatch/wiki/SeekAndWatch-Cloud-Friends-Guide) for full details.
 
 ---
 
@@ -305,11 +317,11 @@ Friends see: **Your requests** carousel (pending + recently filled; filled items
 
 ### Where do I see request stats?
 
-**Admin → Admin Home.** The "Request stats" card shows requests this month, most requested titles (with type and count), and most active requesters. Helps you see what's popular and who's most engaged.
+**Admin -> Admin Home.** The "Request stats" card shows requests this month, most requested titles (with type and count), and most active requesters. Helps you see what's popular and who's most engaged.
 
 ### What is the weekly digest?
 
-One email per week with a short summary: e.g. new requests to approve, requests filled this week, and new in library. Default is on for owners and friends. Turn it off in Settings → Notifications if you don't want it. The cloud must run a weekly cron job to send it; if you self-host the cloud, see the cloud docs for cron_digest setup.
+One email per week with a short summary: e.g. new requests to approve, requests filled this week, and new in library. Default is on for owners and friends. Turn it off in Settings -> Notifications if you don't want it. The cloud must run a weekly cron job to send it; if you self-host the cloud, see the cloud docs for cron_digest setup.
 
 ### What are request notes?
 
@@ -317,4 +329,4 @@ When a friend requests a title they can add an optional note (e.g. "season 2 onl
 
 ### How do I post a message to all users?
 
-Use **News & Announcements** on the Dashboard (or **Admin → Admin Home → Global Announcements** in some setups). Type your message (e.g. "Server maintenance tonight 8-10pm") and post. It appears once on the dashboard for all users.
+Use **News & Announcements** on the Dashboard (or **Admin -> Admin Home -> Global Announcements** in some setups). Type your message (e.g. "Server maintenance tonight 8-10pm") and post. It appears once on the dashboard for all users.
