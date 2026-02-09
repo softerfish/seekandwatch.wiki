@@ -96,7 +96,7 @@ View and manage your requested and downloaded content. Connect Radarr and Sonarr
 
 - **Preset collections** - 140+ ready-made lists (decades, genres, studios, themes, international, awards). Collapsible categories so you can focus on what you use.
 - **Visibility**: Home, Library recommended, and Friends checkboxes on every collection; changes apply to Plex right away (no need to run the collection again).
-- **Library Browser** - Live view of all collections on your Plex server with the same visibility toggles. In Plex you can reorder and change options under Settings → Manage → Libraries → Manage Recommendations.
+- **Library Browser** - Live view of all collections on your Plex server with the same visibility toggles. In Plex you can reorder and change options under Settings -> Manage -> Libraries -> Manage Recommendations.
 - **Custom builders**: Create collections from filters (genre, year, rating, keywords) without YAML.
 - **Bulk list import** - Paste a list of titles, match to Plex, and create one collection. Great for shared or “best of” lists.
 - **Sync mode**: Append (grow only) or Sync (strict) per preset. Delete from the app and optionally from Plex.
@@ -126,28 +126,28 @@ Your command center:
 ## Common Use Cases
 
 ### "I want to find something new to watch"
-→ Use **Smart Discovery** with your preferred filters
+-> Use **Smart Discovery** with your preferred filters
 
 ### "I want to organize my Plex library"
-→ Use **Plex Collections** for preset and custom collections (visibility, Library Browser, import lists), or the **Kometa Config Builder** for overlays and config files
+-> Use **Plex Collections** for preset and custom collections (visibility, Library Browser, import lists), or the **Kometa Config Builder** for overlays and config files
 
 ### "I want to see what's popular on my server"
-→ Check the **Dashboard** for Tautulli trending content
+-> Check the **Dashboard** for Tautulli trending content
 
 ### "I want to see my Radarr/Sonarr library in one place"
-→ Open the **Media** page (and add Radarr/Sonarr in Settings if you haven't)
+-> Open the **Media** page (and add Radarr/Sonarr in Settings if you haven't)
 
 ### "I want to import someone else's Kometa config"
-→ Use the **Import Config** feature in the Kometa Builder
+-> Use the **Import Config** feature in the Kometa Builder
 
 ### "I want friends/family to request without access to my apps"
-→ Use **SeekAndWatch Cloud** (beta): they request on the cloud site; you approve or deny in the local app; approved requests sync to Radarr, Sonarr, or Overseerr. See [SeekAndWatch Cloud](https://github.com/softerfish/seekandwatch/wiki/SeekAndWatch-Cloud).
+-> Use **SeekAndWatch Cloud** (beta): they request on the cloud site; you approve or deny in the local app; approved requests sync to Radarr, Sonarr, or Overseerr. See [SeekAndWatch Cloud](https://github.com/softerfish/seekandwatch/wiki/SeekAndWatch-Cloud).
 
 ### "I want to block certain content from recommendations"
-→ Use the **Blocklist** feature
+-> Use the **Blocklist** feature
 
 ### "I want to add movies or TV to Radarr/Sonarr from the app"
-→ Configure **Radarr** and **Sonarr** in Settings, then use Request from Smart Discovery or the Media page. See [Radarr](https://github.com/softerfish/seekandwatch/wiki/Radarr) and [Sonarr](https://github.com/softerfish/seekandwatch/wiki/Sonarr).
+-> Configure **Radarr** and **Sonarr** in Settings, then use Request from Smart Discovery or the Media page. See [Radarr](https://github.com/softerfish/seekandwatch/wiki/Radarr) and [Sonarr](https://github.com/softerfish/seekandwatch/wiki/Sonarr).
 
 ---
 
@@ -213,7 +213,7 @@ This wiki is maintained by the SeekAndWatch community. If you find something tha
 
 The links in this file use **full wiki URLs** (e.g. `https://github.com/softerfish/seekandwatch/wiki/Smart-Discovery`). They work when this content is on the GitHub wiki as long as the target wiki pages exist.
 
-When you create a new wiki page on GitHub, the URL slug is the page title with spaces → hyphens. So create pages with these exact titles and the links will work:
+When you create a new wiki page on GitHub, the URL slug is the page title with spaces -> hyphens. So create pages with these exact titles and the links will work:
 
 | Wiki slug | Create wiki page titled |
 |-----------|-------------------------|
