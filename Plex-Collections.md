@@ -33,7 +33,7 @@ For installation help, see [Installation & Updates](https://github.com/softerfis
 
 1. **Your Custom Collections** - If you’ve created custom builders or imported lists, they appear at the top. Each card has auto-update, sync mode, visibility checkboxes, and Run Now / Delete.
 2. **Preset categories** - Below that, categories (Regional Trending, International & World, Decades, Themes & Vibes, Awards & Acclaim, Studios & Networks, Genre (Movies), Genre (TV), Content Ratings) are collapsed by default. Click a category header (e.g. “Themes & Vibes”) to expand it and see the presets inside.
-3. **Per preset** - Set **Auto-Update** (Off, Daily, Weekly), **Sync Mode** (Append or Sync for non-trending), and **Where it appears in Plex** (Home, Library recommended, Friends). Then click **Run Now** to create or update the collection in Plex. The hint under the checkboxes tells you that in Plex you can go to **Settings → Manage → Libraries**, then **Manage Recommendations**, to reorder collections and change options there too.
+3. **Per preset** - Set **Auto-Update** (Off, Daily, Weekly), **Sync Mode** (Append or Sync for non-trending), and **Where it appears in Plex** (Home, Library recommended, Friends). Then click **Run Now** to create or update the collection in Plex. The hint under the checkboxes tells you that in Plex you can go to **Settings -> Manage -> Libraries**, then **Manage Recommendations**, to reorder collections and change options there too.
 4. **Visibility** - When you change any of the three checkboxes (Home, Library recommended, Friends), the app saves your choice and pushes it to Plex right away. You don’t need to click Run Now again for visibility to update.
 
 ### Library Browser tab
@@ -44,7 +44,7 @@ For installation help, see [Installation & Updates](https://github.com/softerfis
 
 ### Manage Recommendations in Plex
 
-In Plex go to **Settings → Manage → Libraries**, then open **Manage Recommendations** for a library (e.g. Movies). There you can reorder collections and change which ones appear on Home, Library, or Friends. SeekAndWatch’s checkboxes set the same options via the API so you can do it from the app or in Plex, whichever you prefer.
+In Plex go to **Settings -> Manage -> Libraries**, then open **Manage Recommendations** for a library (e.g. Movies). There you can reorder collections and change which ones appear on Home, Library, or Friends. SeekAndWatch’s checkboxes set the same options via the API so you can do it from the app or in Plex, whichever you prefer.
 
 ---
 
@@ -103,10 +103,10 @@ SeekAndWatch supports both -
 
 ## Troubleshooting
 
-- **Collection doesn’t show in Manage Recommendations** - Make sure you have Plex Pass and a recent server (1.22.3+). In Plex go to **Settings → Manage → Libraries**, then **Manage Recommendations** for that library. You can reorder and change options there. Our checkboxes try to set the same thing via the API; if your server doesn’t accept it, use Plex’s UI once and the collection will appear.
+- **Collection doesn’t show in Manage Recommendations** - Make sure you have Plex Pass and a recent server (1.22.3+). In Plex go to **Settings -> Manage -> Libraries**, then **Manage Recommendations** for that library. You can reorder and change options there. Our checkboxes try to set the same thing via the API; if your server doesn’t accept it, use Plex’s UI once and the collection will appear.
 - **Visibility checkboxes don’t seem to change Plex** - Refresh the Manage Recommendations page in Plex (reopen it or reload). The app sends the update; Plex sometimes needs a refresh to show it.
 - **Duplicate or wrong collection** - If a preset has the same name as an existing Plex collection, the app updates that one. If the existing one is a “smart” (filter-based) collection, the app creates a new regular collection with “ (SeekAndWatch)” added to the name so it doesn’t overwrite the smart one.
-- **Run Now fails** - Check Settings - Plex URL and token, TMDB API key. Check the app logs (Settings → Logs) for errors. If you use a custom builder, make sure the filters return at least some titles.
+- **Run Now fails** - Check Settings - Plex URL and token, TMDB API key. Check the app logs (Settings -> Logs) for errors. If you use a custom builder, make sure the filters return at least some titles.
 
 ---
 
@@ -114,11 +114,11 @@ SeekAndWatch supports both -
 
 | Thing | Where |
 |-------|--------|
-| Preset collections | Plex Collections → expand a category → pick a preset → Run Now |
+| Preset collections | Plex Collections -> expand a category -> pick a preset -> Run Now |
 | Visibility (Home / Library / Friends) | Checkboxes on each preset card or in Library Browser; saves and applies to Plex immediately |
-| Reorder / change options in Plex | Plex → Settings → Manage → Libraries → Manage Recommendations |
-| Live view of Plex collections | Plex Collections → Library Browser tab |
-| Import a list of titles | Plex Collections → Import List |
+| Reorder / change options in Plex | Plex -> Settings -> Manage -> Libraries -> Manage Recommendations |
+| Live view of Plex collections | Plex Collections -> Library Browser tab |
+| Import a list of titles | Plex Collections -> Import List |
 | Custom filters (genre, year, etc.) | Custom Builder (sidebar or button on Plex Collections) |
 | Delete a collection | Delete on the preset or custom card (from app and/or Plex) |
 
