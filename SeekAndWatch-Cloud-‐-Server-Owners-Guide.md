@@ -168,8 +168,6 @@ These settings are used when the local app sends approved requests to your servi
 
 **We recommend using the webhook** for instant sync and to reduce load on the SeekAndWatch Cloud server. With the webhook enabled, the cloud pushes approved requests to your app immediately instead of your app polling every 75-120 seconds. Polling is still used as a **backup** about once every 30-45 minutes in case a webhook delivery fails.
 
-Full configuration guide (including screens and FAQs): [SeekAndWatch Cloud - Server Owners Guide (Wiki)](https://github.com/softerfish/seekandwatch/wiki/SeekAndWatch-Cloud-Server-Owners-Guide).
-
 ---
 
 ### How it works
