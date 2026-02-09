@@ -44,9 +44,6 @@ This guide covers all settings for server owners in both the **local SeekAndWatc
 - **Minimum:** 30 seconds.
 - Leave blank to use defaults.
 
-### Instant sync (webhook) - recommended
-We recommend setting up the webhook for instant sync and fewer calls to the cloud. See [Instant Sync (Webhook) - Recommended](#instant-sync-webhook---recommended) below.
-
 ---
 
 ## Local App: APIs & Connections
