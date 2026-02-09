@@ -13,6 +13,27 @@
 
 **Unraid users who installed via the App Store**  - You **must** update through the Unraid App Store only. The in-app one-click updater is disabled for App Store installations so it doesn’t conflict with Unraid’s update system. If you used the Unraid Community Applications (App Store) to install, use the App Store to update; the in-app updater won't work for you.
 
+### Unraid App Store: "Update in App Store" not showing?
+
+If you installed from the **Unraid Community Applications** (App Store) but the app still shows the **one-click updater** (or lets you try it and then tells you to use the App Store), the container is not being detected as an Unraid App Store install.
+
+**Why:** The app detects Unraid App Store installs via an environment variable. The Community Applications template must pass that variable into the container. Inside the container we cannot see the Unraid host, so the only reliable signal is a variable set by the template.
+
+**Fix (template must set the variable):**
+
+1. **If you maintain the Unraid Community Applications template** for SeekAndWatch, add this to the template so every new install gets it:
+   - **Variable:** `SEEKANDWATCH_UNRAID`
+   - **Value:** `1`
+   (Alternatively, `SEEKANDWATCH_SOURCE` = `unraid` works too.)
+
+2. **If you already installed** and the template didn't set it, you can add it yourself:
+   - In Unraid: **Docker** -> select **SeekAndWatch** -> **Edit**
+   - Switch to **Advanced View** (top right)
+   - **Add another Path, Port, Variable, or Label** -> **Variable**
+   - **Key:** `SEEKANDWATCH_UNRAID`
+   - **Value:** `1`
+   - Apply and recreate the container. The app will then show "Unraid: update in App Store" and disable the one-click updater.
+
 ---
 
 ## Installation
