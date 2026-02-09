@@ -116,7 +116,7 @@ The **Your requests** carousel on the Dashboard shows the same items: pending pl
 If you've enabled email notifications, you'll get emails when:
 - Your request is filled (ready to watch).
 - The owner posts an announcement.
-- **Weekly digest** (default on): one email per week with a short summary (e.g. how many requests were filled for you, how many new titles were added to the library). Turn it off in Settings → Notifications if you prefer not to get it.
+- **Weekly digest** (default on): one email per week with a short summary (e.g. how many requests were filled for you, how many new titles were added to the library). Turn it off in Settings -> Notifications if you prefer not to get it.
 
 ---
 
@@ -152,7 +152,7 @@ If you've enabled email notifications, you'll get emails when:
 ### Passkeys (Optional)
 
 If supported, you can add a **passkey** for passwordless login:
-1. Go to Settings → Passkeys.
+1. Go to Settings -> Passkeys.
 2. Click **Add Passkey**.
 3. Follow your browser's prompts (fingerprint, Face ID, or security key).
 
@@ -166,11 +166,11 @@ Yes! If the server owner has synced their library, you'll see **Available** badg
 
 ### What is the weekly digest?
 
-One email per week with a short summary: e.g. how many requests were filled for you and how many new titles were added to the library. Default is on. Turn it off in Settings → Notifications if you don't want it.
+One email per week with a short summary: e.g. how many requests were filled for you and how many new titles were added to the library. Default is on. Turn it off in Settings -> Notifications if you don't want it.
 
 ### How do I turn off the weekly digest?
 
-Settings → Notifications → uncheck "Weekly digest email" → Save.
+Settings -> Notifications -> uncheck "Weekly digest email" -> Save.
 
 ### When do filled items disappear from "Your requests" on the dashboard?
 
