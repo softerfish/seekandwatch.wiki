@@ -141,7 +141,7 @@ Head to **Tab 1: Core Config** and fill in:
 - Don't forget the `http://` or `https://` part
 
 **Plex Token**
-- This is the tricky one. Easiest way: Open any movie/show in Plex web, right-click → Inspect → Network tab → Look for any request → Check headers for `X-Plex-Token`
+- This is the tricky one. Easiest way: Open any movie/show in Plex web, right-click -> Inspect -> Network tab -> Look for any request -> Check headers for `X-Plex-Token`
 - Or use [plex.tv/api](https://www.plex.tv/api) while logged in
 - It's a long string of letters and numbers
 
@@ -280,7 +280,7 @@ However you normally run Kometa. It should pick up the config automatically.
 **Fix:**
 - Make sure it's a direct link to the raw YAML file (GitHub raw links work: `https://raw.githubusercontent.com/...`)
 - The file needs to be publicly accessible (no authentication required)
-- Check your browser console for errors (F12 → Console tab)
+- Check your browser console for errors (F12 -> Console tab)
 - The parser is basic - complex configs with custom variables might not import perfectly
 
 ### Undo/Redo not working
