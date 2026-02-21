@@ -163,39 +163,218 @@ These settings are used when the local app sends approved requests to your servi
 
 ## Instant Sync (Webhook) - Recommended
 
-**We recommend using the webhook** for instant sync and to reduce load on the SeekAndWatch Cloud server. With the webhook enabled, the cloud pushes approved requests to your app immediately instead of your app polling every 75-120 seconds. Polling is still used as a **backup** about once every 30-45 minutes in case a webhook delivery fails.
+**We recommend using the webhook** for instant sync and to reduce load on the SeekAndWatch Cloud server. With the webhook enabled, the cloud pushes approved requests to your app immediately instead of your app polling every 75-120 seconds. When webhook is enabled, polling automatically reduces to once every 60-90 minutes as a backup in case webhook delivery fails.
 
 ---
 
 ### How it works
 
 1. You (or a friend) approve a request on the cloud (web app).
-2. The **cloud** sends a POST request to your local app’s webhook URL (the URL you configure in Requests Settings).
+2. The **cloud** sends a POST request to your local app's webhook URL.
 3. Your **local app** receives it and immediately adds the title to Radarr/Sonarr or Overseerr.
-4. If the webhook is not reachable, the app still picks up approved requests via **backup polling** every 30-45 minutes (so you don’t need to open ports for poll-only; webhook is optional but recommended).
+4. If the webhook fails, the app still picks up approved requests via **backup polling** every 60-90 minutes.
 
 ---
 
-### How to configure
+### Setup Options
+
+You have several options for making your local app reachable by the cloud:
+
+#### Option 1: Direct Public Access (VPS/Cloud Hosting)
+
+If your local app runs on a VPS or cloud server with a public IP:
+
+**Webhook URL:** `https://your-domain.com/api/webhook/approved`
+
+No additional setup needed, just use your domain.
+
+#### Option 2: ngrok (Easiest for Testing)
+
+Perfect for testing or temporary setups:
+
+```bash
+# Install ngrok from https://ngrok.com/download
+# Run your local app (default port 5000)
+ngrok http 5000
+
+# Copy the HTTPS URL (e.g., https://abc123.ngrok.io)
+```
+
+**Webhook URL:** `https://abc123.ngrok.io/api/webhook/approved`
+
+**Pros:** Quick setup, HTTPS included  
+**Cons:** URL changes each time you restart ngrok (paid plans get persistent URLs)
+
+#### Option 3: Cloudflare Tunnel (Free, Persistent)
+
+Best free option for permanent setups:
+
+```bash
+# Install cloudflared
+# https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/install-and-setup/installation/
+cloudflared tunnel --url http://localhost:5000
+
+# Copy the HTTPS URL
+```
+
+**Webhook URL:** `https://your-tunnel.trycloudflare.com/api/webhook/approved`
+
+**Pros:** Free, HTTPS included, more stable than ngrok free  
+**Cons:** Requires cloudflared running
+
+#### Option 4: Tailscale Funnel
+
+If you use Tailscale for networking:
+
+```bash
+# Enable funnel on your tailnet
+tailscale funnel 5000
+```
+
+**Webhook URL:** `https://your-machine.your-tailnet.ts.net/api/webhook/approved`
+
+**Pros:** Secure, integrates with existing Tailscale setup  
+**Cons:** Requires Tailscale account
+
+#### Option 5: Port Forwarding + Reverse Proxy
+
+For advanced users with their own domain:
+
+1. Forward port 443 on your router to your local machine
+2. Set up reverse proxy (nginx, Caddy) with SSL certificate
+3. Point your domain to your public IP
+
+**Webhook URL:** `https://seekandwatch.yourdomain.com/api/webhook/approved`
+
+**Pros:** Full control, professional setup  
+**Cons:** Requires domain, SSL certificate, router configuration
+
+#### Option 6: Discord Webhook Relay (No Port Forwarding!)
+
+If you can't expose your local app directly, use Discord as a relay:
+
+**How it works:**
+1. Cloud sends webhook to Discord channel
+2. Your local app monitors Discord channel
+3. Processes approved requests from Discord messages
+
+**Setup:**
+
+1. Create a Discord server (or use existing)
+2. Create a private channel (e.g., `#seekandwatch-webhooks`)
+3. Get the Discord webhook URL:
+   - Channel Settings → Integrations → Webhooks → New Webhook
+   - Copy webhook URL (e.g., `https://discord.com/api/webhooks/123456/abcdef`)
+
+4. In your local app Requests Settings:
+   - **Webhook URL:** `discord:https://discord.com/api/webhooks/123456/abcdef`
+   - **Webhook Secret:** (leave blank or use any value, not used for Discord)
+
+5. Your local app will:
+   - Monitor the Discord channel for webhook messages
+   - Process approved requests automatically
+   - No port forwarding or public URL needed!
+
+**Pros:** No port forwarding, no public URL, works behind any firewall  
+**Cons:** Slight delay (polls Discord every 30-60 seconds), requires Discord account
+
+**Note:** The `discord:` prefix tells the cloud to send webhooks to Discord instead of directly to your app. Your local app polls Discord for new messages.
+
+---
+
+### Configuration Steps
 
 #### 1. In the local app (Requests Settings)
 
-**Add your URL** including the path. The cloud will POST to this URL when a request is approved.
-
 | Setting | Value |
 |--------|--------|
-| **Local app URL** | The **full URL** to your app’s webhook endpoint, including the path. Example: `http://192.168.2.20:5000/api/seekandwatch/approved`. The **host and port may be different for your install** (e.g. `192.168.1.50:5050` or a public URL like `https://seekandwatch.yourdomain.com/api/seekandwatch/approved`). Use the address where this app is reachable from the cloud. |
-| **Webhook secret** | A **random password** you choose (e.g. generate a long random string). The cloud sends it in the `X-Webhook-Secret` header; only requests with this secret are accepted. Use the same value here—do not reuse a password you use elsewhere. |
+| **Webhook URL** | The full URL where your app receives webhooks. See setup options above. |
+| **Webhook Secret** | A random password (e.g., `openssl rand -hex 32`). The cloud sends this in the `X-Webhook-Secret` header. Keep it private. For Discord relay, this is optional. |
 
-#### 2. Save settings
+**Examples:**
+- Direct: `https://seekandwatch.yourdomain.com/api/webhook/approved`
+- ngrok: `https://abc123.ngrok.io/api/webhook/approved`
+- Cloudflare: `https://your-tunnel.trycloudflare.com/api/webhook/approved`
+- Discord: `discord:https://discord.com/api/webhooks/123456/abcdef`
 
-When you save, the local app registers the webhook URL and secret with the cloud. Your **poll interval** (min/max seconds) is ignored while the webhook is configured; the app uses a 30-45 minute backup poll instead to reduce server calls.
+#### 2. Test the webhook
 
-#### 3. Test it
+Click **Test webhook** button in Requests Settings. This sends a test payload from the cloud to your webhook URL.
 
-1. Open the cloud web app and approve a test request.
-2. The cloud POSTs to your webhook URL.
-3. Your local app should process it within seconds. Check **Last 20 imported** on the Requests Settings page to confirm.
+**Success:** Shows "Webhook delivered successfully (XXms)"  
+**Failure:** Shows error message with details
+
+#### 3. Save settings
+
+When you save, the webhook is registered with the cloud. Poll interval automatically adjusts to 60-90 minutes as backup.
+
+---
+
+### Troubleshooting
+
+| Problem | Solution |
+|--------|----------|
+| **Webhook failed (connection failed or timeout)** | Your local app is not publicly accessible. Check that ngrok/cloudflared is running, or use Discord relay option. |
+| **Invalid webhook secret** | Secret in local app doesn't match what cloud expects. Re-save settings in local app. |
+| **Test succeeds but real webhooks fail** | Firewall may be blocking non-test traffic. Check firewall rules or use Discord relay. |
+| **Discord relay not working** | Ensure URL starts with `discord:` prefix. Check Discord webhook URL is correct. Verify local app has Discord channel access. |
+| **Items only via poll** | Webhook delivery is failing. Check webhook logs on cloud (if available) or switch to Discord relay. |
+
+---
+
+### Webhook Delivery Logs
+
+The cloud tracks all webhook delivery attempts. Check logs to debug issues:
+
+**Cloud API:** `/api/webhook_logs.php` (requires API key)
+
+Shows:
+- Success/failure status
+- HTTP status codes
+- Response times
+- Timestamps
+
+---
+
+### Retry Logic
+
+If webhook delivery fails, the cloud automatically retries:
+
+- **Attempt 1:** Immediate
+- **Attempt 2:** After 5 minutes
+- **Attempt 3:** After 15 minutes
+- **Attempt 4:** After 45 minutes
+
+After 4 failed attempts, the request waits for backup polling (60-90 min).
+
+---
+
+### Security Notes
+
+- Webhook secret is sent in `X-Webhook-Secret` header
+- Use HTTPS for public URLs to protect secret in transit
+- Discord relay doesn't expose your local network
+- Webhook endpoint is `/api/webhook/approved`
+- Only requests with correct secret are processed
+
+---
+
+### Performance Impact
+
+**Without webhook (poll only):**
+- Local app polls every 75-120 seconds
+- Higher API load on cloud
+- Delay of up to 2 minutes before processing
+
+**With webhook:**
+- Instant processing (< 1 second)
+- Poll reduces to 60-90 minutes (backup only)
+- 80-90% reduction in API calls
+
+**With Discord relay:**
+- Processing within 30-60 seconds
+- No direct connection needed
+- Minimal API load
 
 ---
 
