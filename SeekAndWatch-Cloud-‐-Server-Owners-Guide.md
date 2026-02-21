@@ -165,6 +165,8 @@ These settings are used when the local app sends approved requests to your servi
 
 **We recommend using the webhook** for instant sync and to reduce load on the SeekAndWatch Cloud server. With the webhook enabled, the cloud pushes approved requests to your app immediately instead of your app polling every 75-120 seconds. When webhook is enabled, polling automatically reduces to once every 60-90 minutes as a backup in case webhook delivery fails.
 
+**Important:** Webhooks require your local app to be publicly accessible from the internet. Local IPs (192.168.x.x, 10.x.x.x, localhost) will NOT work because the cloud server cannot reach them. See setup options below.
+
 ---
 
 ### How it works
@@ -288,14 +290,16 @@ If you can't expose your local app directly, use Discord as a relay:
 
 | Setting | Value |
 |--------|--------|
-| **Webhook URL** | The full URL where your app receives webhooks. See setup options above. |
+| **Webhook URL** | The **publicly accessible** URL where your app receives webhooks. Must be reachable from the internet (not a local IP like 192.168.x.x). See setup options above. |
 | **Webhook Secret** | A random password (e.g., `openssl rand -hex 32`). The cloud sends this in the `X-Webhook-Secret` header. Keep it private. For Discord relay, this is optional. |
 
 **Examples:**
-- Direct: `https://seekandwatch.yourdomain.com/api/webhook/approved`
+- Direct (VPS/cloud): `https://seekandwatch.yourdomain.com/api/webhook/approved`
 - ngrok: `https://abc123.ngrok.io/api/webhook/approved`
 - Cloudflare: `https://your-tunnel.trycloudflare.com/api/webhook/approved`
-- Discord: `discord:https://discord.com/api/webhooks/123456/abcdef`
+- Discord relay: `discord:https://discord.com/api/webhooks/123456/abcdef`
+
+**Important:** Do NOT use local IPs like `http://192.168.1.50:5000` or `http://localhost:5000`. The cloud server cannot reach these addresses. Use one of the setup options above to make your app publicly accessible.
 
 #### 2. Test the webhook
 
@@ -314,7 +318,7 @@ When you save, the webhook is registered with the cloud. Poll interval automatic
 
 | Problem | Solution |
 |--------|----------|
-| **Webhook failed (connection failed or timeout)** | Your local app is not publicly accessible. Check that ngrok/cloudflared is running, or use Discord relay option. |
+| **Webhook failed (connection failed or timeout)** | Your local app is not publicly accessible. The cloud server cannot reach local IPs (192.168.x.x, localhost). Use ngrok, Cloudflare Tunnel, or Discord relay. |
 | **Invalid webhook secret** | Secret in local app doesn't match what cloud expects. Re-save settings in local app. |
 | **Test succeeds but real webhooks fail** | Firewall may be blocking non-test traffic. Check firewall rules or use Discord relay. |
 | **Discord relay not working** | Ensure URL starts with `discord:` prefix. Check Discord webhook URL is correct. Verify local app has Discord channel access. |
