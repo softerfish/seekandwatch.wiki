@@ -209,20 +209,123 @@ ngrok http 5000
 
 #### Option 3: Cloudflare Tunnel (Free, Persistent)
 
-Best free option for permanent setups:
+Best free option for permanent setups. Creates a secure tunnel from your local machine to Cloudflare's network without opening ports.
+
+##### Quick Start (Temporary Tunnel)
 
 ```bash
-# Install cloudflared
-# https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/install-and-setup/installation/
+# Install cloudflared from https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/install-and-setup/installation/
+
+# Run a quick tunnel (URL changes each time)
 cloudflared tunnel --url http://localhost:5000
 
-# Copy the HTTPS URL
+# Copy the HTTPS URL shown (e.g., https://abc-def-123.trycloudflare.com)
 ```
 
-**Webhook URL:** `https://your-tunnel.trycloudflare.com/api/webhook/approved`
+**Webhook URL:** `https://abc-def-123.trycloudflare.com/api/webhook/approved`
 
-**Pros:** Free, HTTPS included, more stable than ngrok free  
-**Cons:** Requires cloudflared running
+##### Docker / Unraid Setup (Persistent)
+
+For Docker or Unraid users who want a persistent tunnel:
+
+**1. Get a Cloudflare Tunnel token:**
+- Go to [Cloudflare Zero Trust Dashboard](https://one.dash.cloudflare.com/)
+- Navigate to Networks -> Tunnels
+- Click "Create a tunnel"
+- Choose "Cloudflared" connector
+- Name your tunnel (e.g., "seekandwatch")
+- Copy the tunnel token (starts with `eyJ...`)
+
+**2. Add cloudflared container:**
+
+**Docker Compose:**
+```yaml
+services:
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: cloudflared-seekandwatch
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run --token YOUR_TUNNEL_TOKEN
+    network_mode: bridge
+```
+
+**Unraid (Community Applications):**
+- Search for "cloudflared" in Community Applications
+- Or add manually:
+  - Repository: `cloudflare/cloudflared:latest`
+  - Network Type: Bridge
+  - Post Arguments: `tunnel --no-autoupdate run --token YOUR_TUNNEL_TOKEN`
+
+**3. Configure tunnel route in Cloudflare:**
+- In the tunnel settings, add a Public Hostname:
+  - Subdomain: `seekandwatch` (or whatever you want)
+  - Domain: Your Cloudflare domain
+  - Service: `http://seekandwatch:5000` (use container name if on same Docker network)
+  - Or: `http://192.168.1.50:5000` (use local IP if not on same network)
+
+**4. Use your tunnel URL:**
+
+**Webhook URL:** `https://seekandwatch.yourdomain.com/api/webhook/approved`
+
+##### Standalone Installation (Linux/Windows/Mac)
+
+For running cloudflared as a system service:
+
+**1. Install cloudflared:**
+```bash
+# Linux (Debian/Ubuntu)
+wget https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64.deb
+sudo dpkg -i cloudflared-linux-amd64.deb
+
+# macOS
+brew install cloudflare/cloudflare/cloudflared
+
+# Windows
+# Download from https://github.com/cloudflare/cloudflared/releases
+```
+
+**2. Authenticate:**
+```bash
+cloudflared tunnel login
+```
+
+**3. Create a tunnel:**
+```bash
+cloudflared tunnel create seekandwatch
+```
+
+**4. Create config file** (`~/.cloudflared/config.yml`):
+```yaml
+tunnel: YOUR_TUNNEL_ID
+credentials-file: /home/user/.cloudflared/YOUR_TUNNEL_ID.json
+
+ingress:
+  - hostname: seekandwatch.yourdomain.com
+    service: http://localhost:5000
+  - service: http_status:404
+```
+
+**5. Route DNS:**
+```bash
+cloudflared tunnel route dns seekandwatch seekandwatch.yourdomain.com
+```
+
+**6. Run as service:**
+```bash
+# Linux
+sudo cloudflared service install
+sudo systemctl start cloudflared
+sudo systemctl enable cloudflared
+
+# Windows (run as Administrator)
+cloudflared service install
+sc start cloudflared
+```
+
+**Webhook URL:** `https://seekandwatch.yourdomain.com/api/webhook/approved`
+
+**Pros:** Free, HTTPS included, persistent URL, no port forwarding needed  
+**Cons:** Requires Cloudflare account and domain (free tier works)
 
 #### Option 4: Tailscale Funnel
 
