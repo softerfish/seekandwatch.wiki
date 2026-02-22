@@ -251,37 +251,6 @@ For advanced users with their own domain:
 **Pros:** Full control, professional setup  
 **Cons:** Requires domain, SSL certificate, router configuration
 
-#### Option 6: Discord Webhook Relay (No Port Forwarding!)
-
-If you can't expose your local app directly, use Discord as a relay:
-
-**How it works:**
-1. Cloud sends webhook to Discord channel
-2. Your local app monitors Discord channel
-3. Processes approved requests from Discord messages
-
-**Setup:**
-
-1. Create a Discord server (or use existing)
-2. Create a private channel (e.g., `#seekandwatch-webhooks`)
-3. Get the Discord webhook URL:
-   - Channel Settings → Integrations → Webhooks → New Webhook
-   - Copy webhook URL (e.g., `https://discord.com/api/webhooks/123456/abcdef`)
-
-4. In your local app Requests Settings:
-   - **Webhook URL:** `discord:https://discord.com/api/webhooks/123456/abcdef`
-   - **Webhook Secret:** (leave blank or use any value, not used for Discord)
-
-5. Your local app will:
-   - Monitor the Discord channel for webhook messages
-   - Process approved requests automatically
-   - No port forwarding or public URL needed!
-
-**Pros:** No port forwarding, no public URL, works behind any firewall  
-**Cons:** Slight delay (polls Discord every 30-60 seconds), requires Discord account
-
-**Note:** The `discord:` prefix tells the cloud to send webhooks to Discord instead of directly to your app. Your local app polls Discord for new messages.
-
 ---
 
 ### Configuration Steps
@@ -291,13 +260,12 @@ If you can't expose your local app directly, use Discord as a relay:
 | Setting | Value |
 |--------|--------|
 | **Webhook URL** | The **publicly accessible** URL where your app receives webhooks. Must be reachable from the internet (not a local IP like 192.168.x.x). See setup options above. |
-| **Webhook Secret** | A random password (e.g., `openssl rand -hex 32`). The cloud sends this in the `X-Webhook-Secret` header. Keep it private. For Discord relay, this is optional. |
+| **Webhook Secret** | A random password (e.g., `openssl rand -hex 32`). The cloud sends this in the `X-Webhook-Secret` header. Keep it private. |
 
 **Examples:**
 - Direct (VPS/cloud): `https://seekandwatch.yourdomain.com/api/webhook/approved`
 - ngrok: `https://abc123.ngrok.io/api/webhook/approved`
 - Cloudflare: `https://your-tunnel.trycloudflare.com/api/webhook/approved`
-- Discord relay: `discord:https://discord.com/api/webhooks/123456/abcdef`
 
 **Important:** Do NOT use local IPs like `http://192.168.1.50:5000` or `http://localhost:5000`. The cloud server cannot reach these addresses. Use one of the setup options above to make your app publicly accessible.
 
@@ -318,11 +286,10 @@ When you save, the webhook is registered with the cloud. Poll interval automatic
 
 | Problem | Solution |
 |--------|----------|
-| **Webhook failed (connection failed or timeout)** | Your local app is not publicly accessible. The cloud server cannot reach local IPs (192.168.x.x, localhost). Use ngrok, Cloudflare Tunnel, or Discord relay. |
+| **Webhook failed (connection failed or timeout)** | Your local app is not publicly accessible. The cloud server cannot reach local IPs (192.168.x.x, localhost). Use ngrok, Cloudflare Tunnel, or port forwarding. |
 | **Invalid webhook secret** | Secret in local app doesn't match what cloud expects. Re-save settings in local app. |
-| **Test succeeds but real webhooks fail** | Firewall may be blocking non-test traffic. Check firewall rules or use Discord relay. |
-| **Discord relay not working** | Ensure URL starts with `discord:` prefix. Check Discord webhook URL is correct. Verify local app has Discord channel access. |
-| **Items only via poll** | Webhook delivery is failing. Check webhook logs on cloud (if available) or switch to Discord relay. |
+| **Test succeeds but real webhooks fail** | Firewall may be blocking non-test traffic. Check firewall rules. |
+| **Items only via poll** | Webhook delivery is failing. Check webhook logs on cloud (if available). |
 
 ---
 
