@@ -79,10 +79,6 @@ These settings are used when the local app sends approved requests to your servi
 
 **Location:** [seekandwatch.com/dashboard.php](https://seekandwatch.com/dashboard.php)
 
-### TMDB Configuration
-- **TMDB API Key** - Enables search and poster images. Get a free key from [themoviedb.org](https://www.themoviedb.org/).
-- **Test** - Verify your key works.
-
 ### Sync my library
 - **Last run** - When the library was last synced from Plex.
 - **Status** - Idle, Running, or Completed.
