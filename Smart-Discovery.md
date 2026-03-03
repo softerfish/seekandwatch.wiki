@@ -35,7 +35,7 @@ Smart Discovery uses movies or TV shows you like as "seeds" and finds similar st
 1. **Dashboard**  - You choose Movies or TV, then pick one or more titles as seeds. You can set filters (year, rating, genres, Certified Fresh %, future releases only, international/obscure).
 2. **Review**  - You see your seeds and keywords (if any). Hit **Generate Results**.
 3. **Generation**  - The app asks TMDB for recommendations/similar titles for each seed, merges and deduplicates them, filters out what you already own (Plex/Radarr/Sonarr), applies your filters, shuffles the list, and shows the first batch.
-4. **Results**  - You get a grid of titles. You can request more (Radarr/Sonarr/Overseerr), load more results, or go back and change seeds/filters and generate again.
+4. **Results**  - You get a grid of titles. You can request more (Radarr or Sonarr), load more results, or go back and change seeds/filters and generate again.
 
 **I'm Feeling Lucky** skips seeds: it pulls random popular movies (by genre) and shows you five you don't own. Good for quick discovery.
 
@@ -57,7 +57,7 @@ Caches (e.g. TMDB recommendation cache, results cache) are used so repeat runs w
    - International & obscure
 5. Click **Generate Results** (or **I'm Feeling Lucky**).
 6. On the **Review** page, confirm and click **Generate Results** again.
-7. On the **Results** page, browse, request via Radarr/Sonarr/Overseerr, or **Load more** for more titles.
+7. On the **Results** page, browse, request via Radarr or Sonarr, or **Load more** for more titles.
 
 ---
 
@@ -70,7 +70,7 @@ Caches (e.g. TMDB recommendation cache, results cache) are used so repeat runs w
 
 No extra setup is needed beyond adding your TMDB key and, if you want ownership filtering, connecting Plex and/or enabling the Radarr/Sonarr scanner. Add OMDB if you want critic scores and Certified Fresh.
 
-For installation help, see [Installation & Updates](https://github.com/softerfish/seekandwatch/wiki/Installation-and-Update-Guide).
+For installation help, see [Installation & Updates](https://github.com/softerfish/seekandwatch/wiki/Installation-&-Update-Guide).
 
 ---
 
