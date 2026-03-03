@@ -28,11 +28,9 @@ This guide covers all settings for server owners in both the **local SeekAndWatc
 
 ### Movies Handler
 - **Radarr** - Approved movies go directly to Radarr.
-- **Overseerr / Jellyseerr** - Approved movies go to Overseerr (which routes to Radarr).
 
 ### TV Shows Handler
 - **Sonarr** - Approved TV shows go directly to Sonarr.
-- **Overseerr / Jellyseerr** - Approved shows go to Overseerr (which routes to Sonarr).
 
 ### Enable cloud sync
 - **Checked:** The app polls the cloud for approved requests and sends them to your handlers.
@@ -68,12 +66,6 @@ These settings are used when the local app sends approved requests to your servi
 | **Root Folder** | Where TV shows are stored. |
 | **Quality Profile** | Which profile to use for new shows. |
 | **Language Profile** | (Sonarr v3) Which language profile to use. |
-
-### Overseerr / Jellyseerr
-| Setting | Description |
-|---------|-------------|
-| **URL** | Your Overseerr instance (e.g. `http://192.168.1.50:5055`). |
-| **API Key** | Found in Overseerr -> Settings -> General. |
 
 ### Plex
 | Setting | Description |
@@ -163,328 +155,231 @@ These settings are used when the local app sends approved requests to your servi
 
 ## Instant Sync (Webhook) - Recommended
 
-**We recommend using the webhook** for instant sync and to reduce load on the SeekAndWatch Cloud server. With the webhook enabled, the cloud pushes approved requests to your app immediately instead of your app polling every 75-120 seconds. When webhook is enabled, polling automatically reduces to once every 60-90 minutes as a backup in case webhook delivery fails.
+**We recommend using webhooks** for instant sync. This allows the cloud to notify your app **immediately** when a request is approved, instead of waiting for the 2-minute poll.
 
-**Important:** Webhooks require your local app to be publicly accessible from the internet. Local IPs (192.168.x.x, 10.x.x.x, localhost) will NOT work because the cloud server cannot reach them. See setup options below.
+### Why Use Webhooks?
 
----
+| Without Webhook | With Webhook |
+|-----------------|--------------|
+| Polls every 75-120 seconds | Instant notification |
+| 1-2 minute delay | < 1 second delay |
+| More API calls | Fewer API calls |
 
-### How it works
+### Quick Tunnels (Easiest Method - Recommended)
 
-1. You (or a friend) approve a request on the cloud (web app).
-2. The **cloud** sends a POST request to your local app's webhook URL.
-3. Your **local app** receives it and immediately adds the title to Radarr/Sonarr or Overseerr.
-4. If the webhook fails, the app still picks up approved requests via **backup polling** every 60-90 minutes.
+The fastest way to set up webhooks is using **Quick Tunnels** (powered by Cloudflare):
 
----
+**Step-by-step:**
 
-### Setup Options
+1. **Open Requests Settings**
+   - Go to **Sidebar -> SeekAndWatch Cloud -> Requests Settings**
 
-You have several options for making your local app reachable by the cloud:
+2. **Scroll to Webhook Notifications**
+   - Find the **Webhook notifications** section (below the API key and handlers)
 
-#### Option 1: Direct Public Access (VPS/Cloud Hosting)
+3. **Enable the Tunnel**
+   - Click the green **Enable Tunnel** button
+   - Wait 5-10 seconds while the tunnel starts
 
-If your local app runs on a VPS or cloud server with a public IP:
+4. **Verify It's Working**
+   - You'll see a status message: "Tunnel active: https://[random-words].trycloudflare.com"
+   - The button changes to **Disable Tunnel** (red)
+   - Your webhook URL is automatically registered with the cloud
 
-**Webhook URL:** `https://your-domain.com/api/webhook/approved`
+**That's it!** The app will now receive instant notifications when requests are approved.
 
-No additional setup needed, just use your domain.
+### What You'll See
 
-#### Option 2: ngrok (Easiest for Testing)
+When the tunnel is active:
+- **Status:** "Tunnel active: https://[random-words].trycloudflare.com"
+- **Provider:** Cloudflare
+- **Type:** Quick Tunnel
+- **Green indicator** next to the status
 
-Perfect for testing or temporary setups:
+When the tunnel is starting:
+- **Status:** "Starting tunnel..."
+- **Yellow indicator**
 
-```bash
-# Install ngrok from https://ngrok.com/download
-# Run your local app (default port 5000)
-ngrok http 5000
+When the tunnel is disabled:
+- **Status:** "Tunnel disabled"
+- **Gray indicator**
+- **Enable Tunnel** button (green)
 
-# Copy the HTTPS URL (e.g., https://abc123.ngrok.io)
-```
+### Persistent Tunnels (Advanced)
 
-**Webhook URL:** `https://abc123.ngrok.io/api/webhook/approved`
+If you want a **permanent URL** that doesn't change when you restart the app, you can use a **Persistent Tunnel**. This requires more setup but gives you a stable URL.
 
-**Pros:** Quick setup, HTTPS included  
-**Cons:** URL changes each time you restart ngrok (paid plans get persistent URLs)
+**Requirements:**
+- A **Cloudflare account** (free)
+- Your own **domain** (e.g., example.com)
+- Domain must be added to Cloudflare
 
-#### Option 3: Cloudflare Tunnel (Free, Persistent)
+**Step-by-step:**
 
-Best free option for permanent setups. Creates a secure tunnel from your local machine to Cloudflare's network without opening ports.
+1. **Create a Cloudflare API Token**
+   - Log in to [Cloudflare Dashboard](https://dash.cloudflare.com/)
+   - Go to **My Profile -> API Tokens**
+   - Click **Create Token**
+   - Use the **Edit Cloudflare Tunnels** template
+   - Or create a custom token with these permissions:
+     - **Account** -> **Cloudflare Tunnel** -> **Edit**
+   - Click **Continue to summary** -> **Create Token**
+   - **Copy the token** (shown once)
 
-##### Quick Start (Temporary Tunnel)
+2. **Enter Token in SeekAndWatch**
+   - Go to **Sidebar -> SeekAndWatch Cloud -> Requests Settings**
+   - Scroll to **Webhook notifications**
+   - Click **Show Advanced Options**
+   - Paste your token in **Cloudflare API Token**
+   - Enter your **Tunnel Name** (e.g., "seekandwatch-tunnel")
+   - Click **Save Settings**
 
-```bash
-# Install cloudflared from https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/install-and-setup/installation/
+3. **Enable the Tunnel**
+   - Click **Enable Tunnel**
+   - Wait 10-20 seconds (persistent tunnels take longer to start)
+   - You'll see: "Tunnel active: https://[your-tunnel-name].[your-domain].com"
 
-# Run a quick tunnel (URL changes each time)
-cloudflared tunnel --url http://localhost:5000
+4. **Verify in Cloudflare**
+   - Go to Cloudflare Dashboard -> **Zero Trust** -> **Networks** -> **Tunnels**
+   - You should see your tunnel listed as "Healthy"
 
-# Copy the HTTPS URL shown (e.g., https://abc-def-123.trycloudflare.com)
-```
+**Benefits of Persistent Tunnels:**
+- Same URL every time (even after restarts)
+- Your own domain
+- More control over DNS and routing
+- Better for production use
 
-**Webhook URL:** `https://abc-def-123.trycloudflare.com/api/webhook/approved`
-
-##### Docker / Unraid Setup (Persistent)
-
-For Docker or Unraid users who want a persistent tunnel:
-
-**1. Get a Cloudflare Tunnel token:**
-- Go to [Cloudflare Zero Trust Dashboard](https://one.dash.cloudflare.com/)
-- Navigate to Networks -> Tunnels
-- Click "Create a tunnel"
-- Choose "Cloudflared" connector
-- Name your tunnel (e.g., "seekandwatch")
-- Copy the tunnel token (starts with `eyJ...`)
-
-**2. Add cloudflared container:**
-
-**Docker Compose:**
-```yaml
-services:
-  cloudflared:
-    image: cloudflare/cloudflared:latest
-    container_name: cloudflared-seekandwatch
-    restart: unless-stopped
-    command: tunnel --no-autoupdate run --token YOUR_TUNNEL_TOKEN
-    network_mode: bridge
-```
-
-**Unraid (Community Applications):**
-- Search for "cloudflared" in Community Applications
-- Or add manually:
-  - Repository: `cloudflare/cloudflared:latest`
-  - Network Type: Bridge
-  - Post Arguments: `tunnel --no-autoupdate run --token YOUR_TUNNEL_TOKEN`
-
-**3. Configure tunnel route in Cloudflare:**
-- In the tunnel settings, add a Public Hostname:
-  - Subdomain: `seekandwatch` (or whatever you want)
-  - Domain: Your Cloudflare domain
-  - Service: `http://seekandwatch:5000` (use container name if on same Docker network)
-  - Or: `http://192.168.1.50:5000` (use local IP if not on same network)
-
-**4. Use your tunnel URL:**
-
-**Webhook URL:** `https://seekandwatch.yourdomain.com/api/webhook/approved`
-
-##### Standalone Installation (Linux/Windows/Mac)
-
-For running cloudflared as a system service:
-
-**1. Install cloudflared:**
-```bash
-# Linux (Debian/Ubuntu)
-wget https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64.deb
-sudo dpkg -i cloudflared-linux-amd64.deb
-
-# macOS
-brew install cloudflare/cloudflare/cloudflared
-
-# Windows
-# Download from https://github.com/cloudflare/cloudflared/releases
-```
-
-**2. Authenticate:**
-```bash
-cloudflared tunnel login
-```
-
-**3. Create a tunnel:**
-```bash
-cloudflared tunnel create seekandwatch
-```
-
-**4. Create config file** (`~/.cloudflared/config.yml`):
-```yaml
-tunnel: YOUR_TUNNEL_ID
-credentials-file: /home/user/.cloudflared/YOUR_TUNNEL_ID.json
-
-ingress:
-  - hostname: seekandwatch.yourdomain.com
-    service: http://localhost:5000
-  - service: http_status:404
-```
-
-**5. Route DNS:**
-```bash
-cloudflared tunnel route dns seekandwatch seekandwatch.yourdomain.com
-```
-
-**6. Run as service:**
-```bash
-# Linux
-sudo cloudflared service install
-sudo systemctl start cloudflared
-sudo systemctl enable cloudflared
-
-# Windows (run as Administrator)
-cloudflared service install
-sc start cloudflared
-```
-
-**Webhook URL:** `https://seekandwatch.yourdomain.com/api/webhook/approved`
-
-**Pros:** Free, HTTPS included, persistent URL, no port forwarding needed  
-**Cons:** Requires Cloudflare account and domain (free tier works)
-
-#### Option 4: Tailscale Funnel
-
-If you use Tailscale for networking:
-
-```bash
-# Enable funnel on your tailnet
-tailscale funnel 5000
-```
-
-**Webhook URL:** `https://your-machine.your-tailnet.ts.net/api/webhook/approved`
-
-**Pros:** Secure, integrates with existing Tailscale setup  
-**Cons:** Requires Tailscale account
-
-#### Option 5: Port Forwarding + Reverse Proxy
-
-For advanced users with their own domain:
-
-1. Forward port 443 on your router to your local machine
-2. Set up reverse proxy (nginx, Caddy) with SSL certificate
-3. Point your domain to your public IP
-
-**Webhook URL:** `https://seekandwatch.yourdomain.com/api/webhook/approved`
-
-**Pros:** Full control, professional setup  
-**Cons:** Requires domain, SSL certificate, router configuration
+**Drawbacks:**
+- More complex setup
+- Requires Cloudflare account and domain
+- Takes longer to start (10-20 seconds vs 5-10 seconds)
 
 ---
 
-### Configuration Steps
+### How Webhooks Work
 
-#### 1. In the local app (Requests Settings)
+Here's what happens when a request is approved:
 
-| Setting | Value |
-|--------|--------|
-| **Webhook URL** | The **publicly accessible** URL where your app receives webhooks. Must be reachable from the internet (not a local IP like 192.168.x.x). See setup options above. |
-| **Webhook Secret** | A random password (e.g., `openssl rand -hex 32`). The cloud sends this in the `X-Webhook-Secret` header. Keep it private. |
+1. **Friend requests a movie** on the cloud (web app)
+2. **You approve it** on the cloud dashboard
+3. **Cloud sends webhook** to your tunnel URL (instant)
+4. **Your local app receives it** via the tunnel
+5. **App adds to Radarr/Sonarr** immediately
+6. **Friend sees "Approved"** status right away
 
-**Examples:**
-- Direct (VPS/cloud): `https://seekandwatch.yourdomain.com/api/webhook/approved`
-- ngrok: `https://abc123.ngrok.io/api/webhook/approved`
-- Cloudflare: `https://your-tunnel.trycloudflare.com/api/webhook/approved`
-
-**Important:** Do NOT use local IPs like `http://192.168.1.50:5000` or `http://localhost:5000`. The cloud server cannot reach these addresses. Use one of the setup options above to make your app publicly accessible.
-
-#### 2. Test the webhook
-
-Click **Test webhook** button in Requests Settings. This sends a test payload from the cloud to your webhook URL.
-
-**Success:** Shows "Webhook delivered successfully (XXms)"  
-**Failure:** Shows error message with details
-
-#### 3. Save settings
-
-When you save, the webhook is registered with the cloud. Poll interval automatically adjusts to 60-90 minutes as backup.
+**Backup polling:** Even with webhooks active, the app still polls the cloud every hour as a failsafe. If your internet drops briefly or the tunnel restarts, the next poll will catch any missed requests.
 
 ---
 
-### Troubleshooting
+### Troubleshooting Webhooks
 
-| Problem | Solution |
-|--------|----------|
-| **Webhook failed (connection failed or timeout)** | Your local app is not publicly accessible. The cloud server cannot reach local IPs (192.168.x.x, localhost). Use ngrok, Cloudflare Tunnel, or port forwarding. |
-| **Invalid webhook secret** | Secret in local app doesn't match what cloud expects. Re-save settings in local app. |
-| **Test succeeds but real webhooks fail** | Firewall may be blocking non-test traffic. Check firewall rules. |
-| **Items only via poll** | Webhook delivery is failing. Check webhook logs on cloud (if available). |
+**Tunnel won't start**
+
+**Symptom:** Click "Enable Tunnel" but it stays on "Starting tunnel..." or shows an error.
+
+**Fixes:**
+- Check your internet connection
+- Make sure port 443 (HTTPS) is not blocked by your firewall
+- Try disabling and re-enabling the tunnel
+- Check the app logs (Settings -> Logs) for errors
+- For persistent tunnels: verify your Cloudflare API token is valid
+
+**Tunnel keeps disconnecting**
+
+**Symptom:** Tunnel status shows "Tunnel active" then switches to "Tunnel disabled" repeatedly.
+
+**Fixes:**
+- Check your internet stability
+- For quick tunnels: this is normal if your IP changes frequently (use persistent tunnel instead)
+- For persistent tunnels: check Cloudflare dashboard for tunnel health
+- Restart the app
+
+**Requests still take 1-2 minutes**
+
+**Symptom:** Tunnel is active but requests aren't instant.
+
+**Fixes:**
+- Verify the webhook URL is registered on the cloud:
+  - Go to cloud Dashboard -> Local Server Connection
+  - You should see your tunnel URL listed
+- Check that "Enable cloud sync" is checked in Requests Settings
+- Test the webhook manually:
+  - Approve a test request on the cloud
+  - Check app logs (Settings -> Logs) for "Webhook received" message
+- If no webhook message appears, the cloud might not be sending to your URL
+
+**"Webhook URL registration failed"**
+
+**Symptom:** Tunnel starts but shows "Failed to register webhook URL with cloud"
+
+**Fixes:**
+- Check your API key is correct in Requests Settings
+- Verify the cloud is reachable (test in browser: https://seekandwatch.com)
+- Try regenerating your API key on the cloud and updating it in the app
+- Save settings and try enabling the tunnel again
+
+**Persistent tunnel shows "Tunnel not found" in Cloudflare**
+
+**Symptom:** App says tunnel is active but Cloudflare dashboard shows no tunnel.
+
+**Fixes:**
+- Verify your API token has **Cloudflare Tunnel: Edit** permissions
+- Check the tunnel name doesn't have special characters (use letters, numbers, hyphens only)
+- Try a different tunnel name
+- Disable tunnel, wait 30 seconds, enable again
+
+**Quick tunnel URL changes every restart**
+
+**Symptom:** Every time you restart the app, the tunnel URL is different.
+
+**This is normal for quick tunnels.** They use random URLs. If you need a stable URL, use a persistent tunnel instead.
 
 ---
 
-### Webhook Delivery Logs
+### Webhook vs Polling Comparison
 
-The cloud tracks all webhook delivery attempts. Check logs to debug issues:
-
-**Cloud API:** `/api/webhook_logs.php` (requires API key)
-
-Shows:
-- Success/failure status
-- HTTP status codes
-- Response times
-- Timestamps
-
----
-
-### Retry Logic
-
-If webhook delivery fails, the cloud automatically retries:
-
-- **Attempt 1:** Immediate
-- **Attempt 2:** After 5 minutes
-- **Attempt 3:** After 15 minutes
-- **Attempt 4:** After 45 minutes
-
-After 4 failed attempts, the request waits for backup polling (60-90 min).
-
----
-
-### Security Notes
-
-- Webhook secret is sent in `X-Webhook-Secret` header
-- Use HTTPS for public URLs to protect secret in transit
-- Discord relay doesn't expose your local network
-- Webhook endpoint is `/api/webhook/approved`
-- Only requests with correct secret are processed
-
----
-
-### Performance Impact
-
-**Without webhook (poll only):**
-- Local app polls every 75-120 seconds
-- Higher API load on cloud
-- Delay of up to 2 minutes before processing
-
-**With webhook:**
-- Instant processing (< 1 second)
-- Poll reduces to 60-90 minutes (backup only)
-- 80-90% reduction in API calls
-
-**With Discord relay:**
-- Processing within 30-60 seconds
-- No direct connection needed
-- Minimal API load
+| Feature | Polling Only | With Webhook |
+|---------|--------------|--------------|
+| **Delay** | 75-120 seconds | < 1 second |
+| **API calls** | Every 75-120 seconds | Only when needed + hourly backup |
+| **Setup** | None (automatic) | Click "Enable Tunnel" |
+| **Ports needed** | None | None |
+| **Internet required** | Yes | Yes |
+| **Failsafe** | N/A | Hourly poll as backup |
 
 ---
 
 ### FAQs
 
-**Do I have to be on the same network as the person approving?**  
-No. The person approving can be anywhere. The cloud server (on the internet) must be able to reach the URL you configured. If that URL is only on your LAN (e.g. `http://192.168.1.50:5050`), the cloud cannot reach it; use a public URL (tunnel or reverse proxy) for webhooks to work from anywhere.
+**Do I need to open ports on my router?**  
+No! Tunnels create a secure *outbound* connection from your app to Cloudflare. The cloud sends webhooks to Cloudflare, and Cloudflare forwards them through the tunnel to your app. You don't need to touch your router settings, open ports, or use a VPN.
 
-**Does polling stop when the webhook is enabled?**  
-Polling is not disabled; it runs as a **backup** about once every 30-45 minutes. That way, if a webhook delivery fails (e.g. your app was briefly offline), the next poll still picks up approved requests. This also keeps cloud API calls low compared to polling every 75-120 seconds.
+**What is the "Webhook Failsafe"?**  
+Even with a tunnel active, the app still polls the cloud every hour (instead of every 75-120 seconds). This ensures no requests are missed if your internet drops briefly or the tunnel restarts.
 
-**Same network (LAN) vs different network?**  
-- **Same network:** Use your local IP (e.g. `http://192.168.1.50:5050`). Only devices (and the cloud, if it could reach it) on that network can hit the URL; in practice the cloud is on the internet, so for the cloud to reach you, you need a public URL or tunnel.  
-- **Different network / from anywhere:** Use a public URL: reverse proxy, or a tunnel (e.g. Cloudflare Tunnel, Tailscale, ngrok).
+**Can I use my own webhook URL (not a tunnel)?**  
+Not currently. The app only supports Cloudflare tunnels for webhooks. If you have a public IP and want to use your own URL, you'd need to set up a reverse proxy and modify the app code.
 
-**What if the webhook URL is unreachable?**  
-The app falls back to backup polling (every 30-45 min when webhook is configured). Check **Last 20 imported** to see whether items are coming in via `webhook_approved` or `poll_approved`.
+**Does the tunnel work with Docker?**  
+Yes! Tunnels work perfectly in Docker. The app handles everything inside the container.
 
----
+**Does the tunnel work on Unraid?**  
+Yes! Whether you installed via Docker or the Unraid App Store, tunnels work the same way.
 
-### Troubleshooting
+**What if I don't want to use webhooks?**  
+That's fine! The app will continue polling every 75-120 seconds. Webhooks are optional but recommended for better responsiveness.
 
-| Problem | Solution |
-|--------|----------|
-| Webhook never fires | Ensure the URL is reachable from the internet (use a tunnel or reverse proxy if not on same network). |
-| "Unauthorized" or "Invalid secret" | Ensure the webhook secret in the local app matches exactly what the cloud sends. |
-| Items only via poll | Webhook delivery may be failing; check firewall, URL, and **Last 20 imported** (source column). |
-| Firewall blocking | Open the app’s port (e.g. 5050) or use a tunnel that doesn’t require opening ports. |
+**Can I see webhook activity?**  
+Yes! Check the app logs (Settings -> Logs). You'll see messages like:
+- "Tunnel started: https://..."
+- "Webhook received: request_id=123"
+- "Webhook processed: added to Radarr"
 
----
+**How much bandwidth do webhooks use?**  
+Very little. Each webhook is a tiny JSON message (< 1 KB). Even with heavy use, you'll use less bandwidth than polling.
 
-### Security notes
-
-- The webhook secret is sent in the `X-Webhook-Secret` header. Only requests with the correct secret are processed.
-- Use HTTPS for public URLs to protect the secret in transit.
-- The webhook endpoint is `/api/seekandwatch/approved`.
+**What happens if the tunnel dies while I'm away?**  
+The hourly failsafe poll will catch any missed requests. When you restart the app (or it auto-restarts), the tunnel will start again automatically if it was enabled before.
 
 ---
 
