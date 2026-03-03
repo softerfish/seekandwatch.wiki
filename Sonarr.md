@@ -9,7 +9,7 @@ SeekAndWatch can talk to Sonarr so you can add TV shows from Smart Discovery (or
 ## What you get
 
 - **Add to Sonarr** – Request a show from the app; it’s added to Sonarr with your chosen root folder and quality profile, and Sonarr can search for missing episodes.
-- **Media page (Requested)** – The **Media → Requested** tab lists requested items from Overseerr and items you’ve added to Sonarr from the app. It does not show your full Sonarr library in-app (use Sonarr itself to browse and manage series).
+- **Media page (Requested)** – The **Media → Requested** tab lists items you’ve added to Sonarr from the app. It does not show your full Sonarr library in-app (use Sonarr itself to browse and manage series).
 - **Ownership for Smart Discovery** – If you enable the **Radarr & Sonarr Scanner** in Settings, shows in Sonarr are treated as "owned" and are hidden from Smart Discovery results. Only shows that **have at least one episode file** count as owned; shows in Sonarr with no episodes yet are not considered owned, so you can still see and request them from the app.
 - **Quality profiles** – When adding a show, the app can list your Sonarr quality profiles so you can pick one; if none is chosen, it uses the first available profile. (Sonarr also has **Language Profile**; the app uses the first language profile when adding a series.)
 
@@ -46,7 +46,7 @@ SeekAndWatch can talk to Sonarr so you can add TV shows from Smart Discovery (or
 ## How to use it
 
 - **From Smart Discovery (or any TV card)** – Use the "Request" or "Add to Sonarr" action. The show is added to Sonarr; open Sonarr to browse, manage quality, and run search/refresh.
-- **Requested list** – Items you add via the app appear on **Media → Requested** (with Overseerr requests if configured).
+- **Requested list** – Items you add via the app appear on **Media → Requested**.
 - **Quality profile** – When adding a show, you can pick a quality profile in the request dialog; otherwise the app uses the first profile from Sonarr.
 
 ---
@@ -99,5 +99,5 @@ SeekAndWatch can talk to Sonarr so you can add TV shows from Smart Discovery (or
 
 ## Related
 
-- **[Radarr](RADARR.md)** – Same app setup for movies; Radarr & Sonarr are configured in the same section.
-- **[SeekAndWatch Cloud – Server Owners](SEEKANDWATCH_CLOUD_SERVER_OWNERS.md)** – When you use SeekAndWatch Cloud, approved **TV** requests can be sent to Sonarr (or Overseerr). The Sonarr URL and API key you set here are used when the TV Shows handler is set to **Sonarr** in **SeekAndWatch Cloud → Requests Settings**.
+- **[Radarr](https://github.com/softerfish/seekandwatch/wiki/Radarr)** - Same app setup for movies; Radarr & Sonarr are configured in the same section.
+- **[SeekAndWatch Cloud - Server Owners](https://github.com/softerfish/seekandwatch/wiki/SeekAndWatch-Cloud---Server-Owners-Guide)** - When you use SeekAndWatch Cloud, approved **TV** requests can be sent to Sonarr. The Sonarr URL and API key you set here are used when the TV Shows handler is set to **Sonarr** in **SeekAndWatch Cloud -> Requests Settings**.
