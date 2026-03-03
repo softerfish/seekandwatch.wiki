@@ -1,4 +1,4 @@
-[# Plex Collections
+# Plex Collections
 
 SeekAndWatch lets you build and manage Plex collections without editing YAML. You get preset collections (decades, genres, studios, themes), custom builders, bulk list import, and control over where each collection shows up in Plex (Home, Library recommended, Friends). Everything lives in one place and stays in sync with your Plex server.
 
@@ -23,7 +23,7 @@ SeekAndWatch lets you build and manage Plex collections without editing YAML. Yo
 - **TMDB API key** - Required for preset and custom collections (metadata, discovery). Add it in Settings.
 - **Plex Pass** (optional but recommended) - Needed for collection visibility in “Manage Recommendations” (Home, Library recommended, Friends). Server 1.22.3+ is recommended for that feature.
 
-For installation help, see [Installation & Updates](https://github.com/softerfish/seekandwatch/wiki/Installation-and-Update-Guide).
+For installation help, see [Installation & Updates](https://github.com/softerfish/seekandwatch/wiki/Installation-&-Update-Guide).
 
 ---
 
@@ -128,4 +128,4 @@ SeekAndWatch supports both -
 
 - [Smart Discovery](https://github.com/softerfish/seekandwatch/wiki/Smart-Discovery) - Find movies and TV shows to add to your collections
 - [Radarr](https://github.com/softerfish/seekandwatch/wiki/Radarr) / [Sonarr](https://github.com/softerfish/seekandwatch/wiki/Sonarr) - Request content and manage your library
-- [Kometa Config Builder](https://github.com/softerfish/seekandwatch/wiki/Kometa-Config-Builder-Guide) - Build Kometa config files with overlays](https://github.com/softerfish/seekandwatch/wiki/Installation-&-Update-Guide)
+- [Kometa Config Builder](https://github.com/softerfish/seekandwatch/wiki/Kometa-Config-Builder-Guide) - Build Kometa config files with overlays
