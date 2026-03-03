@@ -9,7 +9,7 @@ SeekAndWatch can talk to Radarr so you can add movies from Smart Discovery (or e
 ## What you get
 
 - **Add to Radarr** – Request a movie from the app; it’s added to Radarr with your chosen root folder and quality profile, and Radarr can search for it.
-- **Media page (Requested)** – The **Media → Requested** tab lists requested items from Overseerr and items you’ve added to Radarr from the app. It does not show your full Radarr library in-app (use Radarr itself to browse and manage movies).
+- **Media page (Requested)** – The **Media → Requested** tab lists items you’ve added to Radarr from the app. It does not show your full Radarr library in-app (use Radarr itself to browse and manage movies).
 - **Ownership for Smart Discovery** – If you enable the **Radarr & Sonarr Scanner** in Settings, movies in Radarr are treated as "owned" and are hidden from Smart Discovery results. Only movies that **have a file** (downloaded) count as owned; movies in Radarr with no file yet ("Not Available") are not considered owned, so you can still see and request them from the app.
 - **Quality profiles** – When adding a movie, the app can list your Radarr quality profiles so you can pick one; if none is chosen, it uses the first available profile.
 
@@ -46,7 +46,7 @@ SeekAndWatch can talk to Radarr so you can add movies from Smart Discovery (or e
 ## How to use it
 
 - **From Smart Discovery (or any movie card)** – Use the "Request" or "Add to Radarr" action. The movie is added to Radarr; open Radarr to browse, manage quality, and run search/refresh.
-- **Requested list** – Items you add via the app appear on **Media → Requested** (with Overseerr requests if configured).
+- **Requested list** – Items you add via the app appear on **Media → Requested**.
 - **Quality profile** – When adding a movie, you can pick a quality profile in the request dialog; otherwise the app uses the first profile from Radarr.
 
 ---
@@ -95,5 +95,5 @@ SeekAndWatch can talk to Radarr so you can add movies from Smart Discovery (or e
 
 ## Related
 
-- **[Sonarr](SONARR.md)** – Same app setup for TV shows; Radarr & Sonarr are configured in the same section.
-- **[SeekAndWatch Cloud – Server Owners](SEEKANDWATCH_CLOUD_SERVER_OWNERS.md)** – When you use SeekAndWatch Cloud, approved **movie** requests can be sent to Radarr (or Overseerr). The Radarr URL and API key you set here are used when the Movies handler is set to **Radarr** in **SeekAndWatch Cloud → Requests Settings**.
+- **[Sonarr](https://github.com/softerfish/seekandwatch/wiki/Sonarr)** - Same app setup for TV shows; Radarr & Sonarr are configured in the same section.
+- **[SeekAndWatch Cloud - Server Owners](https://github.com/softerfish/seekandwatch/wiki/SeekAndWatch-Cloud---Server-Owners-Guide)** - When you use SeekAndWatch Cloud, approved **movie** requests can be sent to Radarr. The Radarr URL and API key you set here are used when the Movies handler is set to **Radarr** in **SeekAndWatch Cloud -> Requests Settings**.
