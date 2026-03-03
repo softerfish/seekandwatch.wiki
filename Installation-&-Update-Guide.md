@@ -159,9 +159,16 @@ The entrypoint will use `/config` (or your mounted project) as the app directory
 
 ### After an Update
 
-- **Database:** New tables or columns (e.g. for new features like Radarr/Sonarr scanner) are created automatically on first run after an update. You don't need to run any migration commands.
+- **Database:** New tables or columns are created automatically on first run after an update. You don't need to run any migration commands.
 - **Cache files:** If the app adds new cache files, they are created when first needed. Old cache files are left as-is.
 - **Restart:** For one-click updates, the app restarts itself. For Docker pull, the new container start is the restart.
+
+### New Features (v1.6+)
+
+- **One-Click Plex Linking:** You no longer need to hunt for an "X-Plex-Token". Just click **Link Plex account** in Settings, authorize at plex.tv, and the app will automatically find your server and save the token for you.
+- **One-Click Cloud Pairing:** If you use SeekAndWatch Cloud, you can now connect your local app with a single click. No more copying and pasting API keys!
+- **System Health Bar:** Check your dashboard to see a compact status bar. Green dots mean your services (Plex, Radarr, Sonarr, Cloud) are connected and ready to go.
+- **Automatic IP Selection:** When you link Plex, the app intelligently chooses the best connection (like your local LAN IP) so things stay fast and reliable.
 
 ---
 
