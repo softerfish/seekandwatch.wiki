@@ -149,17 +149,9 @@ These settings are used when the local app sends approved requests to your servi
 
 ---
 
-## Instant Sync (Webhook) - Recommended
+## Instant Sync (Webhook) - Required
 
-**We recommend using webhooks** for instant sync. This allows the cloud to notify your app **immediately** when a request is approved, instead of waiting for the 2-minute poll.
-
-### Why Use Webhooks?
-
-| Without Webhook | With Webhook |
-|-----------------|--------------|
-| Polls every 75-120 seconds | Instant notification |
-| 1-2 minute delay | < 1 second delay |
-| More API calls | Fewer API calls |
+**Webhooks are required** for SeekAndWatch Cloud to work. The cloud notifies your app **immediately** when a request is approved (under 1 second), so approved requests are sent to Radarr/Sonarr right away.
 
 ### Quick Tunnels (Easiest Method - Recommended)
 
@@ -338,11 +330,6 @@ Here's what happens when a request is approved:
 |---------|--------------|--------------|
 | **Delay** | 75-120 seconds | < 1 second |
 | **API calls** | Every 75-120 seconds | Only when needed + hourly backup |
-| **Setup** | None (automatic) | Click "Enable Tunnel" |
-| **Ports needed** | None | None |
-| **Internet required** | Yes | Yes |
-| **Failsafe** | N/A | Hourly poll as backup |
-
 ---
 
 ### FAQs
@@ -351,18 +338,10 @@ Here's what happens when a request is approved:
 No! Tunnels create a secure *outbound* connection from your app to Cloudflare. The cloud sends webhooks to Cloudflare, and Cloudflare forwards them through the tunnel to your app. You don't need to touch your router settings, open ports, or use a VPN.
 
 **What is the "Webhook Failsafe"?**  
-Even with a tunnel active, the app still polls the cloud every hour (instead of every 75-120 seconds). This ensures no requests are missed if your internet drops briefly or the tunnel restarts.
+Even with a tunnel active, the app still polls the cloud every hour as a backup. This ensures no requests are missed if your internet drops briefly or the tunnel restarts.
 
 **Can I use my own webhook URL (not a tunnel)?**  
 Not currently. The app only supports Cloudflare tunnels for webhooks. If you have a public IP and want to use your own URL, you'd need to set up a reverse proxy and modify the app code.
-
-**Does the tunnel work with Docker?**  
-Yes! Tunnels work perfectly in Docker. The app handles everything inside the container.
-
-**Does the tunnel work on Unraid?**  
-Yes! Whether you installed via Docker or the Unraid App Store, tunnels work the same way.
-
-**What if I don't want to use webhooks?**  
 That's fine! The app will continue polling every 75-120 seconds. Webhooks are optional but recommended for better responsiveness.
 
 **Can I see webhook activity?**  
