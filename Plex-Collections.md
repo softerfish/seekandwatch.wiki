@@ -33,7 +33,7 @@ For installation help, see [Installation & Updates](https://github.com/softerfis
 
 1. **Your Custom Collections** - If you’ve created custom builders or imported lists, they appear at the top. Each card has auto-update, sync mode, visibility checkboxes, and Run Now / Delete.
 2. **Preset categories** - Below that, categories (Regional Trending, International & World, Decades, Themes & Vibes, Awards & Acclaim, Studios & Networks, Genre (Movies), Genre (TV), Content Ratings) are collapsed by default. Click a category header (e.g. “Themes & Vibes”) to expand it and see the presets inside.
-3. **Per preset** - Set **Auto-Update** (Off, Daily, Weekly), **Sync Mode** (Append or Sync for non-trending), and **Where it appears in Plex** (Home, Library recommended, Friends). Then click **Run Now** to create or update the collection in Plex. The hint under the checkboxes tells you that in Plex you can go to **Settings -> Manage -> Libraries**, then **Manage Recommendations**, to reorder collections and change options there too.
+3. **Per preset** - Set **Auto-Update** (Off, Daily, Weekly), **Sync Mode** (Append or Sync for non-trending), **Sort By** (for preview order), and **Where it appears in Plex** (Home, Library recommended, Friends). Then click **Run Now** to create or update the collection in Plex. The hint under the checkboxes tells you that in Plex you can go to **Settings -> Manage -> Libraries**, then **Manage Recommendations**, to reorder collections and change options there too.
 4. **Visibility** - When you change any of the three checkboxes (Home, Library recommended, Friends), the app saves your choice and pushes it to Plex right away. You don’t need to click Run Now again for visibility to update.
 
 ### Library Browser tab
