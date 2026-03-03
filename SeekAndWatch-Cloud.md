@@ -19,16 +19,19 @@ SeekAndWatch Cloud is a **hosted web app** that lets your friends and family req
 │  Click "Request"    │         │  in your account    │         │  polls for requests │
 │                     │         │                     │         │                     │
 │                     │         │                     │         │  Sends approved     │
-│                     │         │                     │ ──────> │  items to Radarr/   │
-│                     │         │                     │         │  Sonarr/Overseerr   │
+│                     │         │                     │ ──────> │  items to Radarr    │
+│                     │         │                     │         │  or Sonarr          │
 └─────────────────────┘         └─────────────────────┘         └─────────────────────┘
 ```
 
 1. **Friends** visit the cloud site, browse or search, and click **Request** on titles they want.
 2. **Requests** are stored in the cloud under your account.
 3. **Your local SeekAndWatch app** polls the cloud (every 75-120 seconds by default) and picks up approved requests.
-4. **Approved items** are automatically sent to Radarr, Sonarr, or Overseerr on your home machine.
+4. **Approved items** are automatically sent to Radarr or Sonarr on your home machine.
 5. **No open ports, VPNs, or reverse proxies** - Your server always connects *out* to the cloud. The cloud never connects *in* to you.
+
+### Instant Sync with Webhooks (Optional)
+If you want requests to sync **immediately** (without waiting for the 2-minute poll), you can enable a **Cloudflare Tunnel** in the local app's Requests Settings. This creates a secure, private bridge that allows the cloud to notify your home server the second a request is approved.
 
 ### What Stays Private
 
@@ -38,9 +41,9 @@ SeekAndWatch Cloud is a **hosted web app** that lets your friends and family req
 
 ### Features at a glance
 
-- **Friends:** Dashboard with "Your requests" carousel (pending + recently filled; filled items drop off after 7 days), "You have X pending request(s)" summary with link to My History, request notes when requesting, weekly digest email (default on), and friendly empty states when there's nothing to show.
-- **Owners:** Dashboard with pending requests, request stats in Admin (most requested titles, most active requesters, requests this month), global announcements for all users, weekly digest email (default on), Plex library sync, and invite links.
-- **Both:** Per-event email notifications (new request, request filled, login from new device, etc.) and optional weekly digest (one summary email per week). All notification toggles are in Settings -> Notifications.
+- **Friends:** Dashboard with "Your requests" carousel, request notes, and friendly status updates.
+- **Owners:** One-click approval dashboard, detailed request stats, and automatic library syncing.
+- **System Health:** A compact dashboard status bar shows you at a glance if Plex, Radarr, Sonarr, and the Cloud are connected.
 
 ---
 
@@ -49,16 +52,17 @@ SeekAndWatch Cloud is a **hosted web app** that lets your friends and family req
 ### 1. Create a Cloud Account
 Go to [seekandwatch.com](https://seekandwatch.com) and register as a **server owner**. (Beta: you may need an invite code from r/SeekAndWatch.)
 
-### 2. Generate an API Key
-On the cloud **Dashboard**, find **Local Server Connection** and click **Generate New Key**. Copy the key (it's shown once).
+### 2. Connect Your Local App (One-Click Pairing)
+The easiest way to connect is using the **One-Click Pair** button:
+1. In your **local SeekAndWatch app**, go to **Sidebar -> SeekAndWatch Cloud -> Requests Settings**.
+2. Click **One-Click Pair with Cloud**.
+3. A window will open asking you to log in to the cloud and authorize the connection.
+4. Once authorized, your API key is automatically saved!
 
-### 3. Connect Your Local App
-In your **local SeekAndWatch app**:
-1. Go to **Sidebar -> SeekAndWatch Cloud -> Requests Settings**.
-2. Paste the API key.
-3. Choose handlers (Radarr/Sonarr or Overseerr).
-4. Check **Enable cloud sync**.
-5. Save.
+### 3. Choose Your Handlers
+1. On the same **Requests Settings** page, ensure **Movies Handler** is set to **Radarr** and **TV Shows Handler** is set to **Sonarr**.
+2. Check **Enable cloud sync**.
+3. Click **Save Settings**.
 
 ### 4. Invite Friends
 On the cloud Dashboard, go to **Invite Friends** -> **Create Invite Link**. Share the link; friends use it to register and start requesting.
