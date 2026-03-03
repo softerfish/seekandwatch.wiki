@@ -129,9 +129,9 @@ The builder will parse the YAML and extract the libraries, collections, and over
 
 ---
 
-## Step-by-Step: Building Your First Config
+## Walkthrough: Building your first config
 
-### Step 1: Connect Your Services
+### Connect your services
 
 Head to **Tab 1: Core Config** and fill in:
 
@@ -151,7 +151,7 @@ Head to **Tab 1: Core Config** and fill in:
 - Request an API key (also free)
 - Copy and paste it here
 
-### Step 2: Set Global Preferences
+### Set global preferences
 
 Switch to **Tab 2: Global Settings**. Here's what matters:
 
@@ -165,7 +165,7 @@ Switch to **Tab 2: Global Settings**. Here's what matters:
 
 The other settings are pretty self-explanatory. Defaults work fine for most people.
 
-### Step 3: Add Your Libraries
+### Add your libraries
 
 Now the fun part. Go to **Tab 3: Libraries**.
 
@@ -176,7 +176,7 @@ Now the fun part. Go to **Tab 3: Libraries**.
 
 **Start small!** I know it's tempting to check everything, but that can create hundreds of collections. Pick a few things you actually care about first.
 
-### Step 4: Customize (The Important Part)
+### Customize (the important part)
 
 See that gear icon next to each option? Click it. This is where the magic happens.
 
@@ -192,7 +192,7 @@ Now Kometa will only create collections for those three services instead of 50+.
 
 **Advanced Variables** - For the power users. If you know Kometa variables, you can add them here. Check the [Kometa Wiki](https://kometa.wiki) for what's available.
 
-### Step 5: Save and Export
+### Save and export
 
 1. Click **💾 Save Progress** (do this often!)
 2. Copy the YAML from the right side
