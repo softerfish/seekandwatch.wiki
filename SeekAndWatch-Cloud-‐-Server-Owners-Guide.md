@@ -10,7 +10,7 @@ This guide covers all settings for server owners in both the **local SeekAndWatc
 2. [Local App: APIs & Connections](#local-app-apis--connections)
 3. [Web App: Dashboard](#web-app-dashboard)
 4. [Web App: Settings](#web-app-settings)
-5. [Instant Sync (Webhook) - Recommended](#instant-sync-webhook---recommended)
+5. [Instant Sync (Webhook)](#instant-sync-webhook)
 6. [Plex Library Sync](#plex-library-sync)
 7. [Inviting Friends](#inviting-friends)
 8. [FAQ](#faq)
@@ -149,7 +149,7 @@ These settings are used when the local app sends approved requests to your servi
 
 ---
 
-## Instant Sync (Webhook) - Required
+## Instant Sync (Webhook)
 
 **Webhooks are required** for SeekAndWatch Cloud to work. The cloud notifies your app **immediately** when a request is approved (under 1 second), so approved requests are sent to Radarr/Sonarr right away.
 
